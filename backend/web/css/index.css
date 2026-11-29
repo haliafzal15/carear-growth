@@ -1,0 +1,271 @@
+:root {
+  --ink: #0F172A;
+  --mint: #CCFBF1;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body.page-shell {
+  min-height: 100%;
+  background:
+    radial-gradient(1200px 640px at 0% -8%, rgba(209, 231, 229, 0.95), transparent 58%),
+    radial-gradient(900px 520px at 100% 4%, rgba(16, 185, 129, 0.12), transparent 52%),
+    #E4ECEC;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 4px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #A7D4CF;
+  border-radius: 4px;
+}
+
+.site-nav {
+  transition: box-shadow 0.35s ease, background-color 0.35s ease, border-color 0.35s ease;
+}
+.site-nav.is-scrolled {
+  background: rgba(247, 252, 251, 0.94);
+  box-shadow: 0 10px 30px -18px rgba(18, 24, 38, 0.28);
+  border-color: rgba(209, 231, 229, 0.8);
+}
+
+.hero-ambient {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, #D7EBE8 0%, #E4EEF0 48%, #EEF5F4 100%);
+}
+.hero-ambient::before,
+.hero-ambient::after {
+  content: "";
+  position: absolute;
+  border-radius: 9999px;
+  pointer-events: none;
+  filter: blur(70px);
+  opacity: 0.7;
+  animation: orbFloat 14s ease-in-out infinite;
+}
+.hero-ambient::before {
+  width: 380px;
+  height: 380px;
+  background: #BFE3DE;
+  top: -100px;
+  right: 6%;
+}
+.hero-ambient::after {
+  width: 280px;
+  height: 280px;
+  background: rgba(16, 185, 129, 0.22);
+  bottom: -90px;
+  left: 2%;
+  animation-delay: -6s;
+}
+
+.skills-band {
+  background: linear-gradient(180deg, #F7FBFA 0%, #FFFFFF 100%);
+}
+
+.destinations-band {
+  background: linear-gradient(180deg, #DCECEA 0%, #E8F3F1 100%);
+}
+
+.features-band {
+  background: linear-gradient(180deg, #F3F8F7 0%, #EEF4F6 100%);
+}
+
+.how-band {
+  background: linear-gradient(180deg, #152033 0%, #1C2434 55%, var(--ink) 100%);
+}
+
+@keyframes orbFloat {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(18px, -16px) scale(1.06); }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  animation: none;
+}
+.reveal.is-visible {
+  animation: fadeUp 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.reveal-delay-1 { animation-delay: 0.08s; }
+.reveal-delay-2 { animation-delay: 0.16s; }
+.reveal-delay-3 { animation-delay: 0.24s; }
+.reveal-delay-4 { animation-delay: 0.32s; }
+.reveal-delay-5 { animation-delay: 0.4s; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(22px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.title-word-wrap {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+.title-word {
+  display: inline-block;
+  transform: translateY(112%);
+  opacity: 0;
+  will-change: transform, opacity;
+}
+.title-animate.is-in .title-word {
+  animation: titleRise 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation-delay: calc(var(--i, 0) * 0.08s);
+}
+@keyframes titleRise {
+  0% { opacity: 0; transform: translateY(112%); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+.title-animate.is-in .title-accent {
+  animation:
+    titleRise 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards,
+    accentShine 4.5s 1.1s ease-in-out infinite;
+  animation-delay: calc(var(--i, 0) * 0.08s), 1.1s;
+  background-image: linear-gradient(90deg, #10B981 0%, var(--mint) 45%, #10B981 100%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+@keyframes accentShine {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+h1.title-animate {
+  position: relative;
+}
+h1.title-animate::after {
+  content: "";
+  display: block;
+  width: 0;
+  height: 3px;
+  margin-top: 18px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #10B981 0%, var(--mint) 100%);
+}
+h1.title-animate.is-in::after {
+  animation: underlineDraw 0.85s 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+@keyframes underlineDraw {
+  from { width: 0; }
+  to { width: min(8.5rem, 42%); }
+}
+
+.hero-card {
+  animation: cardFloat 6s ease-in-out infinite;
+}
+@keyframes cardFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+.chat-msg {
+  opacity: 0;
+  transform: translateY(8px);
+}
+.chat-msg.is-in {
+  animation: chatIn 0.5s ease forwards;
+}
+@keyframes chatIn {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.cta-arrow {
+  display: inline-block;
+  transition: transform 0.25s ease;
+}
+.group:hover .cta-arrow {
+  transform: translateX(4px);
+}
+
+.skill-row {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.skill-row:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px -16px rgba(18, 24, 38, 0.2);
+}
+
+.skill-bar-fill {
+  width: 0;
+  transform-origin: left center;
+  transition: width 1.1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.destination-card img,
+.feature-card .icon-wrap {
+  transition: transform 0.35s ease;
+}
+.destination-card:hover {
+  transform: translateY(-4px);
+  background: #F4FBFA;
+  border-color: #B7DCD7;
+  box-shadow: 0 16px 28px -18px rgba(18, 24, 38, 0.2);
+}
+.destination-card:hover img {
+  transform: scale(1.08);
+}
+.feature-card:hover {
+  transform: translateY(-4px);
+  border-color: #B7DCD7;
+  box-shadow: 0 18px 30px -20px rgba(18, 24, 38, 0.22);
+}
+.feature-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.route-path {
+  stroke-dasharray: 8 6;
+  animation: dashMove 18s linear infinite;
+}
+@keyframes dashMove {
+  to { stroke-dashoffset: -280; }
+}
+
+.step-circle {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.group:hover .step-circle {
+  transform: scale(1.08);
+  box-shadow: 0 16px 30px -12px rgba(209, 231, 229, 0.45);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .hero-ambient::before,
+  .hero-ambient::after,
+  .hero-card,
+  .route-path,
+  .reveal,
+  .chat-msg,
+  .title-word,
+  .title-accent,
+  h1.title-animate::after {
+    animation: none !important;
+  }
+  .reveal,
+  .chat-msg,
+  .title-word {
+    opacity: 1;
+    transform: none;
+  }
+  h1.title-animate::after {
+    width: min(8.5rem, 42%);
+  }
+  .skill-bar-fill {
+    transition: none;
+  }
+}

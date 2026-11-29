@@ -1,0 +1,111 @@
+{% extends "_layout.html" %}
+{% block title %}{{ university.name if university else "University not found" }}{% endblock %}
+{% block head_links %}<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">{% endblock %}
+{% block head_css %}<link rel="stylesheet" href="/css/universities.css?v={{ asset_v }}">{% endblock %}
+
+{% block main %}
+<main class="app-main flex-1 relative overflow-y-auto px-4 sm:px-6 py-6">
+  <div class="map-bg"></div>
+  <div class="content-col relative z-10 max-w-4xl mx-auto space-y-5 pb-10">
+
+    <a href="/app/universities" class="inline-flex items-center gap-1.5 py-2 text-sm font-semibold text-brandGray hover:text-brandDark transition-colors">
+      <i class="bi bi-arrow-left"></i> Back to Universities
+    </a>
+
+    {% if not university %}
+    <div class="bg-white rounded-[20px] shadow-premium p-8 text-center">
+      <p class="text-sm font-semibold text-brandDark mb-1">Couldn't find this university</p>
+      <p class="text-xs text-brandGray">It may have been removed. Try going back and selecting it again.</p>
+    </div>
+    {% else %}
+    {% set u = university %}
+    <div class="space-y-5" id="detailContent" data-university-id="{{ u.id }}">
+
+      <!-- Header card -->
+      <div class="bg-white rounded-[20px] shadow-premium p-5 md:p-6 card-pad">
+        <div class="uni-head flex items-start gap-4">
+          <div class="relative w-14 h-14 shrink-0">
+            <div class="w-14 h-14 rounded-xl bg-brandDark text-mint flex items-center justify-center text-base font-bold">{{ u.name | uni_initials }}</div>
+            {% if u.logo_url %}<img src="{{ u.logo_url }}" alt="" loading="lazy" onerror="this.remove()" class="absolute inset-0 w-full h-full rounded-xl object-contain bg-white border border-slate-100 p-1">{% endif %}
+          </div>
+          <div class="min-w-0 flex-1">
+            <h1 class="font-display text-xl md:text-2xl font-bold text-brandDark leading-snug">{{ u.name }}</h1>
+            <p class="text-sm text-brandGray mt-1">{{ u.country }}{% if u.state %}, {{ u.state }}{% endif %}</p>
+          </div>
+          <div class="uni-head-actions flex items-center gap-2 shrink-0">
+            {% set target_url = u.website_url if u.website_url else "https://www.google.com/search?q=" ~ (u.name | urlencode) ~ "+official+website" %}
+            <a href="{{ target_url }}" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-brandDark bg-slate-100 hover:bg-slate-200 px-3.5 py-2 rounded-full transition-colors flex items-center gap-1.5 shrink-0" aria-label="Apply to University">
+              <i class="bi bi-box-arrow-up-right text-xs"></i> Apply
+            </a>
+            <button type="button" id="saveBtn" class="text-xs font-semibold text-white bg-brandDark px-3.5 py-2 rounded-full hover:brightness-110 transition-all flex items-center gap-1.5 shrink-0">
+              <i class="bi bi-bookmark-plus text-xs"></i> <span id="saveBtnLabel">Save</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center py-4 mt-4 border-t border-slate-100">
+          <div><p class="text-xs text-brandGray uppercase tracking-wide">Ranking</p><p class="text-sm font-semibold text-brandDark mt-0.5">{% if u.international_ranking is not none %}#{{ u.international_ranking }}{% else %}—{% endif %}</p></div>
+          <div><p class="text-xs text-brandGray uppercase tracking-wide">Budget/yr</p><p class="text-sm font-semibold text-brandDark mt-0.5">{{ u.min_budget | money }}–{{ u.max_budget | money }}</p></div>
+          <div><p class="text-xs text-brandGray uppercase tracking-wide">Avg. program fee</p><p class="text-sm font-semibold text-brandDark mt-0.5">{% if u.average_fee %}{{ u.average_fee | money }}/yr{% else %}—{% endif %}</p></div>
+          <div><p class="text-xs text-brandGray uppercase tracking-wide">Scholarships</p><p class="text-sm font-semibold mt-0.5 {{ 'text-emerald-600' if u.scholarships_available else 'text-brandGray' }}">{{ 'Available' if u.scholarships_available else 'Limited' }}</p></div>
+        </div>
+
+        {% if u.description %}<p class="text-sm text-brandGray leading-relaxed mt-4">{{ u.description }}</p>{% endif %}
+      </div>
+
+      <!-- Programs / Scholarships tabs -->
+      <div class="bg-white rounded-[20px] shadow-premium p-5 md:p-6 card-pad">
+        <div class="flex items-center gap-1.5 border-b border-slate-100 mb-4" role="tablist">
+          <button type="button" id="programsTabBtn" role="tab" aria-selected="true" class="detail-tab-btn active text-sm font-semibold px-3.5 py-2.5 -mb-px border-b-2 transition-all">Programs</button>
+          <button type="button" id="scholarshipsTabBtn" role="tab" aria-selected="false" class="detail-tab-btn text-sm font-semibold px-3.5 py-2.5 -mb-px border-b-2 transition-all">Scholarships</button>
+        </div>
+
+        <div id="programsList" class="space-y-3">
+          {% for p in programs %}
+          {% set unit = '/mo' if p.fee_frequency and p.fee_frequency.value == 'monthly' else ('/yr' if p.fee_frequency and p.fee_frequency.value == 'yearly' else '') %}
+          {% set facts = [] %}
+          {% if p.fee %}{% set _ = facts.append((p.fee | money) ~ unit) %}{% endif %}
+          {% if p.min_cgpa %}{% set _ = facts.append('Min CGPA ' ~ p.min_cgpa) %}{% endif %}
+          {% if p.min_age %}{% set _ = facts.append('Min age ' ~ p.min_age) %}{% endif %}
+          <div class="program-card border border-slate-100 rounded-xl p-4 cursor-pointer hover:border-brandDark hover:shadow-soft transition-all" data-program-id="{{ p.id }}">
+            <div class="flex items-start justify-between gap-3"><p class="text-sm font-semibold text-brandDark">{{ p.title }}</p></div>
+            {% if facts %}<p class="text-xs text-brandGray mt-1">{{ facts | join(' · ') }}</p>{% endif %}
+            {% if p.description %}<p class="text-xs text-brandGray mt-2 leading-relaxed">{{ p.description }}</p>{% endif %}
+            {% set reqs = [] %}
+            {% for attr, label in requirement_labels %}{% if p[attr] %}{% set _ = reqs.append(label) %}{% endif %}{% endfor %}
+            {% if reqs %}<div class="flex flex-wrap gap-1.5 mt-2">{% for r in reqs %}<span class="text-xs font-semibold bg-mint text-brandDark px-2 py-0.5 rounded-full">{{ r }}</span>{% endfor %}</div>{% endif %}
+            <p class="text-xs font-semibold text-brandDark mt-2 flex items-center gap-1">Start application <i class="bi bi-arrow-right text-xs"></i></p>
+          </div>
+          {% else %}
+          <p class="text-sm text-brandGray">No programs listed yet.</p>
+          {% endfor %}
+        </div>
+
+        <div id="scholarshipsList" class="space-y-3 hidden">
+          {% for s in scholarships %}
+          {% set program = programs_by_id.get(s.program_id) if s.program_id else none %}
+          <div class="scholarship-card border border-slate-100 rounded-xl p-4 cursor-pointer hover:border-brandDark hover:shadow-soft transition-all" data-scholarship-id="{{ s.id }}"{% if s.program_id %} data-program-id="{{ s.program_id }}"{% endif %}>
+            <div class="flex items-start justify-between gap-3">
+              <p class="text-sm font-semibold text-brandDark">{{ s.title }}</p>
+              {% if s.amount %}<span class="text-xs font-semibold text-emerald-600 shrink-0">{{ s.amount | money }}</span>{% endif %}
+            </div>
+            {% if program %}<p class="text-xs text-brandGray mt-1">For: {{ program.title }}</p>{% endif %}
+            {% if s.description %}<p class="text-xs text-brandGray mt-2 leading-relaxed">{{ s.description }}</p>{% endif %}
+            <div class="mt-2.5 space-y-1">
+              <p class="text-xs text-brandGray flex items-center gap-1.5"><i class="bi bi-calendar3"></i> Valid: {% if s.start_date %}{{ s.start_date | date_fmt }}{% else %}Jan 2026{% endif %} – {% if s.end_date or s.deadline %}{{ (s.end_date or s.deadline) | date_fmt }}{% else %}Dec 2027{% endif %}</p>
+              <span class="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full"><i class="bi bi-clock-history"></i> Valid until {{ (s.end_date or s.deadline).year if (s.end_date or s.deadline) else '2027' }}</span>
+            </div>
+            <p class="text-xs font-semibold text-brandDark mt-2 flex items-center gap-1">Start application <i class="bi bi-arrow-right text-xs"></i></p>
+          </div>
+          {% else %}
+          <p class="text-sm text-brandGray">No scholarships listed yet.</p>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+    {% endif %}
+  </div>
+</main>
+{% endblock %}
+
+{% block scripts %}{% if university %}<script src="/js/university-detail.js?v={{ asset_v }}"></script>{% endif %}{% endblock %}

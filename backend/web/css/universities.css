@@ -1,0 +1,54 @@
+@media (min-width: 1440px) {
+  .content-col { max-width: 78rem; }
+}
+
+/* Filter bar: controls keep their natural width and wrap onto new rows as space runs out */
+.filter-row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; }
+.filter-row .f-country, .filter-row .f-program { flex: 1 1 180px; }
+.filter-row .f-check { flex: 0 0 auto; }
+.filter-row .f-check label { white-space: nowrap; }
+.filter-row .f-budget { flex: 1.5 1 260px; }
+.filter-row .f-actions { flex: 0 0 auto; }
+@media (max-width: 639px) {
+  .filter-row .f-country, .filter-row .f-program, .filter-row .f-check, .filter-row .f-budget, .filter-row .f-actions { flex: 1 1 100%; }
+}
+
+/* Program field: custom dropdown replacing the native <datalist> popup, which browsers render
+   as an unstyleable OS widget (wrong theme, clips over neighboring fields). */
+.f-program .option-list {
+  position: absolute; top: calc(100% + 6px); left: 0; right: 0; z-index: 30;
+  max-height: 240px; overflow-y: auto; margin: 0; padding: 6px; list-style: none;
+  background: #fff; border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow-lifted);
+}
+.f-program .option-item { padding: 8px 10px; border-radius: 8px; font-size: 13px; color: var(--ink); cursor: pointer; }
+.f-program .option-item:hover, .f-program .option-item.active { background: var(--mint-soft); }
+.f-program .option-empty { padding: 8px 10px; font-size: 13px; color: var(--muted); }
+
+.uni-card { transition: box-shadow 0.2s ease, border-color 0.2s ease; }
+
+.page-btn.active { background: var(--ink); color: #fff; }
+
+.detail-tab-btn { color: #677489; border-color: transparent; }
+
+.detail-tab-btn:hover { color: var(--ink); }
+
+.detail-tab-btn.active { color: var(--ink); border-color: var(--ink); }
+
+.details-panel { display: none; }
+
+.details-panel.open { display: block; }
+
+.chev { transition: transform 0.2s ease; }
+
+.details-panel.open + .details-toggle .chev,
+  .details-toggle.open .chev { transform: rotate(180deg); }
+
+@media (max-width: 380px) {
+  .card-pad { padding: 16px !important; }
+}
+
+/* University detail header: buttons drop under the name on phones instead of squeezing it */
+@media (max-width: 639px) {
+  .uni-head { flex-wrap: wrap; }
+  .uni-head-actions { flex-basis: 100%; }
+}

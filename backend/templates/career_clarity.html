@@ -1,0 +1,173 @@
+{% extends "_layout.html" %}
+{% block title %}Career Clarity{% endblock %}
+{% block head_css %}<link rel="stylesheet" href="/css/aichatbox.css?v={{ asset_v }}">{% endblock %}
+
+{% block main %}
+<main class="app-main flex-1 relative overflow-y-auto px-4 sm:px-6 py-6">
+  <div class="map-bg"></div>
+  <div class="content-col relative z-10 max-w-6xl w-full mx-auto space-y-5 pb-4 flex flex-col flex-1">
+
+    {% set banner_title = "Career Clarity Check" %}
+    {% set banner_subtitle = "Let's identify the right career path for your future." %}
+    {% include "_page_banner.html" %}
+
+    <!-- Question card -->
+    <div class="bg-white rounded-[20px] shadow-premium p-5 md:p-6">
+      <p id="pathChoiceLabel" class="text-sm font-semibold text-brandDark mb-3">Do you already know your career path?</p>
+      <div class="space-y-2.5" id="pathChoice" role="radiogroup" aria-labelledby="pathChoiceLabel">
+        <label class="flex items-center gap-2.5 cursor-pointer text-sm text-brandDark">
+          <input type="radio" name="pathKnown" value="yes" class="accent-brandDark w-4 h-4">
+          Yes, I am clear about my career path
+        </label>
+        <label class="flex items-center gap-2.5 cursor-pointer text-sm text-brandDark">
+          <input type="radio" name="pathKnown" value="no" class="accent-brandDark w-4 h-4" checked>
+          No, I need guidance from AI Career Coach
+        </label>
+      </div>
+      <p class="text-xs text-brandGray mt-3 flex items-center gap-1.5">
+        <svg class="w-3.5 h-3.5 text-mint shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" d="M9 12l2 2 4-4"/></svg>
+        You can change your choice anytime.
+      </p>
+    </div>
+
+    <!-- Tip callout -->
+    <div class="rounded-xl border border-slate-200 bg-white/70 p-4 flex gap-3">
+      <svg class="w-5 h-5 text-mint shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M9 21h6v-1H9v1zm3-19a7 7 0 00-4 12.7V17a1 1 0 001 1h6a1 1 0 001-1v-2.3A7 7 0 0012 2z"/></svg>
+      <div>
+        <p class="text-sm font-semibold text-brandDark">Why is Career Clarity Important?</p>
+        <p class="text-xs text-brandGray mt-0.5">Choosing the right career path helps you make better decisions about your education, skills, and future opportunities.</p>
+      </div>
+    </div>
+
+    <!-- AI Career Coach: history + chat (the conversation itself runs client-side) -->
+    <div id="chatContainer" class="clarity-grid flex-1">
+    <div class="clarity-panel relative bg-white rounded-[20px] shadow-premium flex overflow-hidden">
+      <!-- Chat history -->
+      <aside id="chatHistoryPanel" class="hidden md:flex absolute inset-0 z-10 bg-white md:static md:z-auto md:w-64 shrink-0 flex-col border-r border-slate-100 p-4">
+        <div class="flex items-center justify-between mb-3">
+          <p class="text-xs font-semibold uppercase tracking-wide text-brandGray">Chat history</p>
+        </div>
+        <div id="chatHistoryList" class="flex-1 overflow-y-auto space-y-1 -mr-1 pr-1">
+          {% for c in conversations %}
+          <div class="chat-history-item group flex items-center gap-1 rounded-xl px-3 py-2 transition-colors {% if c.id == current_id %}bg-mint/60{% else %}hover:bg-slate-50{% endif %}" data-id="{{ c.id }}">
+            <a href="/app/career-clarity?c={{ c.id }}" class="min-w-0 flex-1 block">
+              <p class="text-xs font-semibold text-brandDark truncate">{{ c.title }}</p>
+              <p class="text-xs text-brandGray mt-0.5">{{ c.when }}</p>
+            </a>
+            <button type="button" class="chat-history-delete text-brandGray hover:text-red-600 text-sm font-semibold px-1 opacity-0 group-hover:opacity-100 focus:opacity-100 transition-opacity" aria-label="Delete chat">&times;</button>
+          </div>
+          {% endfor %}
+        </div>
+        <p id="chatHistoryEmpty" class="{% if conversations %}hidden {% endif %}text-xs text-brandGray">No past chats yet. Start one and it will show up here.</p>
+      </aside>
+
+      <!-- Chat space -->
+      <section id="chatSpace" class="flex-1 min-w-0 flex flex-col p-5">
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <p class="text-sm font-semibold text-brandDark flex items-center gap-2 min-w-0">
+            <span class="w-6 h-6 rounded-full bg-brandDark text-mint flex items-center justify-center text-xs font-bold shrink-0">AI</span>
+            <span id="chatTitle" class="truncate">{{ current_title }}</span>
+          </p>
+          <div class="flex items-center gap-3 shrink-0">
+            <button type="button" id="historyToggleBtn" class="md:hidden text-xs text-brandGray hover:text-brandDark transition-colors">History</button>
+            <a href="/app/career-clarity" id="newChatBtn" class="text-xs font-semibold border border-brandDark text-brandDark px-3 py-1 rounded-full hover:bg-brandDark hover:text-white transition-all">+ New chat</a>
+          </div>
+        </div>
+
+        <div id="chatMessages" data-conversation-id="{{ current_id }}" class="flex-1 overflow-y-auto space-y-3 pr-1 text-sm">
+          {% if not current_id %}
+          <div class="msg-row flex gap-2">
+            <span class="msg-avatar">AI</span>
+            <div class="msg-bubble msg-ai">
+              Hi! I'm your AI Career Coach. Let's find the best career path for you. What subjects interest you the most?
+            </div>
+          </div>
+          {% endif %}
+          {% for m in messages %}
+          {% if m.from_user %}
+          <div class="msg-row flex gap-2 justify-end">
+            <div class="msg-bubble msg-user">{{ m.text }}</div>
+          </div>
+          {% else %}
+          {% set has_table = m.table and m.table.headers|length >= 2 %}
+          <div class="msg-row flex gap-2">
+            <span class="msg-avatar">AI</span>
+            <div class="msg-bubble msg-ai{% if has_table %} chat-bubble-wide{% endif %}">
+              {% if m.text %}<div class="chat-bubble-text">{{ m.text }}</div>{% endif %}
+              {% if has_table %}
+              <div class="chat-table-wrap"><table class="chat-table"><thead><tr>
+                {% for h in m.table.headers %}<th scope="col">{{ h }}</th>{% endfor %}
+              </tr></thead><tbody>
+                {% for row in m.table.rows %}<tr>{% for h in m.table.headers %}<td>{{ row[loop.index0] or "" }}</td>{% endfor %}</tr>{% endfor %}
+              </tbody></table></div>
+              {% endif %}
+            </div>
+          </div>
+          {% endif %}
+          {% endfor %}
+        </div>
+
+        <div class="flex flex-wrap gap-1.5 my-3{% if messages %} hidden{% endif %}" id="chatChips">
+          <button type="button" class="chat-chip">Programming</button>
+          <button type="button" class="chat-chip">Business</button>
+          <button type="button" class="chat-chip">Design</button>
+          <button type="button" class="chat-chip">Healthcare</button>
+          <button type="button" class="chat-chip">Scholarships</button>
+          <button type="button" class="chat-chip">Career advice</button>
+          <button type="button" class="chat-chip">Interview prep</button>
+        </div>
+
+        <form id="chatForm" class="flex items-center gap-2">
+          <input type="text" id="chatInput" aria-label="Type your answer" placeholder="Type your answer..." class="field flex-1 rounded-full px-4 py-2 text-sm text-brandDark placeholder:text-slate-400">
+          <button type="submit" aria-label="Send message" class="w-9 h-9 rounded-full bg-brandDark text-white flex items-center justify-center shrink-0 hover:brightness-110 transition-all">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+          </button>
+        </form>
+      </section>
+    </div>
+
+    <!-- Recommended career paths, worked out from the user's chat sessions (filled in by aichatbox.js) -->
+    <aside id="careerPathsPanel" class="clarity-panel bg-white rounded-[20px] shadow-premium p-5 flex flex-col" aria-labelledby="careerPathsTitle"
+           data-basis="{{ paths_basis }}" data-has-chats="{{ 1 if conversations else 0 }}" data-selected="{{ selected_path }}">
+      <div class="flex items-start justify-between gap-3">
+        <div class="min-w-0">
+          <h2 id="careerPathsTitle" class="text-sm font-bold text-brandDark">Recommended Career Paths</h2>
+          <p class="text-xs text-brandGray mt-0.5">Based on your chat sessions, these careers suit you best.</p>
+        </div>
+        <button type="button" id="careerPathsRefresh" class="text-xs font-semibold text-brandGray hover:text-brandDark transition-colors shrink-0">Refresh</button>
+      </div>
+      <div id="careerPathsList" class="mt-4 space-y-3 flex-1 overflow-y-auto" aria-live="polite"></div>
+    </aside>
+    </div>
+
+    <!-- When path is known (chatbot hidden) -->
+    <div id="pathKnownCard" class="hidden bg-white rounded-[20px] shadow-premium p-6 md:p-8 text-center space-y-4">
+      <div class="w-12 h-12 rounded-full bg-mint text-brandDark flex items-center justify-center mx-auto text-lg font-bold">
+        <svg class="w-6 h-6 text-brandDark" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+      </div>
+      <div class="max-w-md mx-auto">
+        <h2 class="text-base font-bold text-brandDark">Already clear about your career path?</h2>
+        <p class="text-xs text-brandGray mt-1">Great! You can directly explore universities and scholarships that match your goals.</p>
+      </div>
+      <div class="flex items-center justify-center gap-3 pt-1 flex-wrap">
+        <a href="/app/universities" class="text-xs font-semibold bg-brandDark text-white px-4 py-2 rounded-full hover:brightness-110 transition-all flex items-center gap-1.5">
+          Find Universities &rarr;
+        </a>
+        <a href="/app/scholarships" class="text-xs font-semibold border border-brandDark text-brandDark px-4 py-2 rounded-full hover:bg-brandDark hover:text-white transition-all flex items-center gap-1.5">
+          Find Scholarships &rarr;
+        </a>
+      </div>
+      <p class="text-xs text-brandGray mt-2 flex items-center justify-center gap-1.5">
+        <svg class="w-3.5 h-3.5 text-mint shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" d="M9 12l2 2 4-4"/></svg>
+        You can turn the AI Career Coach back on anytime.
+      </p>
+    </div>
+
+  </div>
+</main>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script src="/js/aichatbox.js?v={{ asset_v }}"></script>
+{% endblock %}

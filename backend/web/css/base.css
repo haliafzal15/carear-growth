@@ -1,0 +1,252 @@
+/* =========================================================================
+   CareerCoach shared foundation: tokens, typography, app shell, components.
+   Loaded by every page before its page-specific stylesheet.
+   Palette: deep navy ink + mint accent. Type: Inter for everything; Playfair Display italic (.font-accent) only for highlighted words.
+   ========================================================================= */
+
+:root {
+  --ink: #0F172A;
+  --ink-2: #1E293B;
+  --ink-3: #020617;
+  --mint: #CCFBF1;
+  --mint-soft: rgba(204, 251, 241, 0.35);
+  --paper: #F8FAFC;
+  --muted: #64748B;
+  --line: rgba(15, 23, 42, 0.08);
+  --success: #0F766E;
+  --success-soft: #D1FAE5;
+  --danger: #DC2626;
+  --danger-soft: #FEE2E2;
+  --warning: #B45309;
+  --warning-soft: #FEF3C7;
+
+  --radius-sm: 12px;
+  --radius-md: 16px;
+  --radius-lg: 20px;
+  --radius-xl: 24px;
+
+  --shadow-soft: 0 2px 4px rgba(15,23,42,0.04), 0 4px 12px rgba(15,23,42,0.03);
+  --shadow-card: 0 2px 4px rgba(15,23,42,0.03), 0 12px 24px -8px rgba(15,23,42,0.08), 0 0 0 1px rgba(15,23,42,0.02);
+  --shadow-lifted: 0 4px 8px rgba(15,23,42,0.04), 0 16px 32px -12px rgba(15,23,42,0.12), 0 0 0 1px rgba(15,23,42,0.03);
+
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+/* ---------- Base & typography ---------- */
+html, body { height: 100%; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Plus Jakarta Sans', 'Inter', ui-sans-serif, system-ui, sans-serif;
+  font-feature-settings: "cv11", "ss01";
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+h1, h2, h3 { text-wrap: balance; }
+h1.font-display, h2.font-display { letter-spacing: -0.02em; line-height: 1.15; }
+.font-accent { font-family: 'Playfair Display', Georgia, serif; letter-spacing: 0; }
+p { text-wrap: pretty; }
+.tabular, .stat-value { font-variant-numeric: tabular-nums; }
+::selection { background: var(--ink); color: #fff; }
+
+:focus-visible { outline: 2px solid var(--success); outline-offset: 2px; border-radius: 6px; }
+button, a, input, select, textarea { transition-property: color, background-color, border-color, box-shadow, transform, opacity, filter; transition-duration: .18s; transition-timing-function: var(--ease); }
+button:not(:disabled), [role="button"], label[for], select { cursor: pointer; }
+
+/* ---------- Textures ---------- */
+.grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.35'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+}
+
+.dot-map {
+  background-image: radial-gradient(circle, rgba(18,24,38,0.16) 0.5px, transparent 0.5px);
+  background-size: 14px 12px;
+}
+
+
+/* Dot-lattice texture, echoing the world-map dot pattern from the login panel */
+.dot-map {
+  background-image: radial-gradient(circle, rgba(18,24,38,0.16) 0.5px, transparent 0.5px);
+  background-size: 14px 12px;
+}
+
+/* World-map dot texture as a cached image (was an ~84 KB inline SVG repeated on every page). */
+.map-bg, .map-bg-light { position: absolute; inset: 0; pointer-events: none; background-position: center; background-size: cover; background-repeat: no-repeat; }
+.map-bg { background-image: url(/img/worldmap-dark.svg); opacity: .35; }
+.map-bg-light { background-image: url(/img/worldmap-light.svg); opacity: .12; }
+
+/* ---------- Buttons ---------- */
+.cta-btn, .btn-primary {
+  background: linear-gradient(180deg, #232C40 0%, var(--ink) 100%);
+  box-shadow: 0 10px 24px -8px rgba(18,24,38,0.55), inset 0 1px 0 rgba(255,255,255,0.08);
+}
+.cta-btn:hover, .btn-primary:hover { filter: brightness(1.12); }
+.cta-btn:active, .btn-primary:active { transform: scale(0.98); }
+.cta-btn:disabled, .btn-primary:disabled { opacity: .55; cursor: not-allowed; filter: none; }
+
+/* ---------- Inputs ---------- */
+.field {
+  background: rgba(255,255,255,0.85);
+  border: 1px solid var(--line);
+  box-shadow: inset 0 1px 2px rgba(18,24,38,0.03);
+}
+.field:hover { border-color: rgba(18,24,38,0.18); }
+.field:focus, .field:focus-within {
+  outline: none;
+  border-color: rgba(18,24,38,0.35);
+  box-shadow: 0 0 0 3px rgba(209,231,229,0.7), inset 0 1px 2px rgba(18,24,38,0.03);
+  background: #fff;
+}
+
+/* ---------- Cards ---------- */
+.card { background: #fff; border-radius: var(--radius-lg); box-shadow: var(--shadow-card); }
+.card-hover { transition: transform .2s var(--ease), box-shadow .2s var(--ease), border-color .2s var(--ease); }
+.card-hover:hover { transform: translateY(-2px); box-shadow: var(--shadow-lifted); }
+
+/* Shared page banner (dark gradient header at the top of each signed-in page) */
+.page-banner { position: relative; overflow: hidden; border-radius: var(--radius-xl); background: linear-gradient(135deg, var(--ink-2), var(--ink) 55%, var(--ink-3)); }
+
+/* ---------- Badges & chips ---------- */
+.badge { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; line-height: 1; padding: 5px 10px; border-radius: 999px; background: var(--mint); color: var(--ink); }
+.badge-success { background: var(--success-soft); color: #047857; }
+.badge-warning { background: var(--warning-soft); color: var(--warning); }
+.badge-danger { background: var(--danger-soft); color: #B91C1C; }
+
+/* ---------- Progress ---------- */
+.progress { height: 8px; border-radius: 999px; background: rgba(18,24,38,0.07); overflow: hidden; }
+.progress > span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #059669, #10B981); transition: width .4s var(--ease); }
+
+/* ---------- Toast (CareerCoachAPI.toast) ---------- */
+.cc-toast {
+  position: fixed; left: 50%; bottom: 24px; z-index: 9998;
+  max-width: min(92vw, 420px); padding: 12px 18px; border-radius: 14px;
+  background: var(--ink); color: #fff; font-size: 14px; font-weight: 500; line-height: 1.4;
+  box-shadow: var(--shadow-lifted);
+  opacity: 0; pointer-events: none; transform: translate(-50%, 12px);
+  transition: opacity .25s var(--ease), transform .25s var(--ease);
+}
+.cc-toast-error { background: #B91C1C; }
+.cc-toast-show { opacity: 1; transform: translate(-50%, 0); }
+
+/* ---------- Confirm Modal (CareerCoachAPI.confirm) ---------- */
+.cc-confirm-overlay {
+  position: fixed; inset: 0; z-index: 9999;
+  background: rgba(15, 23, 42, 0.4);
+  backdrop-filter: blur(4px);
+  display: flex; align-items: center; justify-content: center;
+  padding: 16px; opacity: 0; pointer-events: none;
+  transition: opacity 0.2s var(--ease);
+}
+.cc-confirm-overlay.cc-confirm-show { opacity: 1; pointer-events: auto; }
+.cc-confirm-overlay.cc-confirm-closing { opacity: 0; pointer-events: none; }
+
+.cc-confirm-modal {
+  background: #fff; width: 100%; max-width: 360px;
+  border-radius: var(--radius-lg); padding: 24px;
+  box-shadow: var(--shadow-floating);
+  transform: scale(0.95) translateY(10px);
+  transition: transform 0.2s var(--ease);
+}
+.cc-confirm-overlay.cc-confirm-show .cc-confirm-modal { transform: scale(1) translateY(0); }
+
+.cc-confirm-title { font-size: 18px; font-weight: 700; color: var(--ink); margin-bottom: 8px; }
+.cc-confirm-message { font-size: 15px; color: var(--muted); margin-bottom: 24px; line-height: 1.5; }
+.cc-confirm-actions { display: flex; gap: 12px; justify-content: flex-end; }
+.cc-btn-cancel, .cc-btn-confirm {
+  padding: 8px 16px; border-radius: 999px; font-size: 14px; font-weight: 600;
+  transition: all 0.2s var(--ease);
+}
+.cc-btn-cancel { background: #F1F5F9; color: var(--muted); border: 1px solid transparent; }
+.cc-btn-cancel:hover { background: #E2E8F0; color: var(--ink); }
+.cc-btn-confirm { background: var(--danger); color: #fff; border: 1px solid transparent; }
+.cc-btn-confirm:hover { background: #B91C1C; }
+
+/* ---------- Empty / error / loading state cards ---------- */
+.state-card { background: #fff; border-radius: var(--radius-lg); box-shadow: var(--shadow-card); padding: 40px 24px; text-align: center; }
+
+/* ---------- Sidebar navigation ---------- */
+.nav-item { position: relative; }
+.nav-item:hover { background: rgba(255,255,255,0.05); }
+.nav-item.active { background: rgba(209,231,229,0.12); color: #fff; }
+.nav-item.active::before { content: ""; position: absolute; left: -4px; top: 22%; bottom: 22%; width: 3px; border-radius: 3px; background: var(--mint); }
+.nav-item.active .nav-dot { background: var(--mint); }
+.nav-item .nav-dot { background: rgba(255,255,255,0.18); }
+
+/* =========================================================
+   Off-canvas sidebar system — single source of truth.
+   Breakpoints: phone < 640px, tablet 640-1023px,
+   laptop+ >= 1024px (sidebar becomes a permanent static column).
+   ========================================================= */
+.mobile-topbar { display: flex; }
+.sidebar-close-btn { display: block; }
+.app-main { min-width: 0; }
+fieldset { min-width: 0; }
+
+.sidebar {
+  position: fixed;
+  top: 0; left: 0; bottom: 0;
+  width: 82vw;
+  max-width: 300px;
+  z-index: 50;
+  background: var(--ink);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow-y: auto;
+  transform: translateX(-100%);
+  transition: transform 0.3s ease;
+}
+.sidebar.sidebar-open { transform: translateX(0); }
+
+.sidebar-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+  z-index: 40;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+.sidebar-overlay.overlay-visible { opacity: 1; pointer-events: auto; }
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  .sidebar { width: 320px; max-width: 40vw; }
+}
+
+@media (min-width: 1024px) {
+  .mobile-topbar { display: none; }
+  .sidebar-close-btn { display: none; }
+  .sidebar-overlay { display: none; }
+  .sidebar {
+    position: relative;
+    width: 256px;
+    max-width: none;
+    height: 100vh;
+    flex-shrink: 0;
+    transform: none;
+  }
+  .app-shell { height: 100vh; }
+  .app-main { height: 100vh; overflow-y: auto; }
+}
+
+@media (min-width: 1440px) {
+  .sidebar { width: 280px; }
+}
+
+/* Touch-sized hit areas for the small pill buttons on phones / touch screens */
+@media (max-width: 639px), (pointer: coarse) {
+  .add-btn, #skill-add-btn, #uploadBtn, #newChatBtn, #pageSizeSelect {
+    display: inline-flex; align-items: center; justify-content: center; min-height: 40px;
+  }
+  .edit-btn, .delete-btn { display: inline-flex; align-items: center; min-height: 36px; padding: 0 6px; }
+}
+@media (max-width: 767px) {
+  #historyToggleBtn { display: inline-flex; align-items: center; min-height: 40px; padding: 0 2px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}

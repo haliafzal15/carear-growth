@@ -1,0 +1,113 @@
+.chat-chip {
+    background: rgba(18,24,38,0.06);
+    color: var(--ink);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 999px;
+    transition: background 0.15s ease;
+  }
+
+.chat-chip:hover { background: rgba(18,24,38,0.12); }
+
+.chat-bubble-wide {
+    max-width: calc(100% - 2rem) !important;
+    flex: 1;
+    min-width: 0;
+  }
+
+.chat-bubble-text { margin: 0 0 8px; }
+.markdown-prose p { margin-bottom: 0.75em; }
+.markdown-prose p:last-child { margin-bottom: 0; }
+.markdown-prose strong { font-weight: 700; color: var(--ink); }
+.markdown-prose em { font-style: italic; }
+.markdown-prose ul { margin: 0.5em 0 1em 1.25em; list-style-type: disc; }
+.markdown-prose ol { margin: 0.5em 0 1em 1.25em; list-style-type: decimal; }
+.markdown-prose li { margin-bottom: 0.25em; }
+.markdown-prose li > p { margin-bottom: 0; display: inline; }
+.markdown-prose a { color: var(--success); text-decoration: underline; }
+.markdown-prose a:hover { color: var(--ink-2); }
+.markdown-prose code { background: rgba(15,23,42,0.06); padding: 2px 4px; border-radius: 4px; font-family: monospace; font-size: 0.9em; }
+.markdown-prose pre { background: var(--ink); color: #fff; padding: 12px; border-radius: 8px; overflow-x: auto; margin-bottom: 0.75em; font-size: 0.9em; }
+.markdown-prose pre code { background: transparent; padding: 0; color: inherit; }
+
+.chat-table-wrap {
+    overflow-x: auto;
+    margin: 0 -4px;
+  }
+
+.chat-table {
+    overflow-wrap: normal;
+    word-break: normal;
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+    line-height: 1.35;
+  }
+
+.chat-table th {
+    text-align: left;
+    font-weight: 600;
+    color: var(--ink);
+    background: rgba(18,24,38,0.06);
+    padding: 6px 8px;
+    white-space: nowrap;
+  }
+
+.chat-table td {
+    padding: 6px 8px;
+    border-top: 1px solid rgba(18,24,38,0.08);
+    color: var(--ink);
+    vertical-align: top;
+  }
+
+.chat-table tbody tr:nth-child(even) td {
+    background: rgba(255,255,255,0.55);
+  }
+
+/* Chat messages */
+.msg-row { animation: msg-in .25s var(--ease) both; }
+@keyframes msg-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.msg-avatar {
+  width: 28px; height: 28px; border-radius: 999px; flex-shrink: 0;
+  background: var(--ink); color: var(--mint);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 700;
+}
+.msg-bubble { max-width: 85%; padding: 10px 14px; font-size: 14px; line-height: 1.6; overflow-wrap: anywhere; }
+.msg-ai { background: #F3F5F8; color: var(--ink); border: 1px solid var(--line); border-radius: 16px 16px 16px 4px; }
+.msg-user { background: linear-gradient(180deg, #232C40, var(--ink)); color: #fff; border-radius: 16px 16px 4px 16px; box-shadow: var(--shadow-soft); }
+.chat-history-item { border: 1px solid transparent; }
+.chat-history-item:hover { border-color: var(--line); }
+
+/* Chat card + recommended career paths panel: side by side on wide screens, stacked below that */
+.clarity-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; align-items: stretch; }
+@media (min-width: 1280px) {
+  .clarity-grid { grid-template-columns: minmax(0, 1fr) 380px; }
+  .clarity-grid #chatHistoryPanel { width: 13rem; }
+}
+
+/* Bounded height so the transcript/paths list scroll internally instead of growing the whole page. */
+.clarity-panel { height: 70vh; max-height: 720px; min-height: 500px; }
+
+.cp-card { display: flex; align-items: center; gap: 12px; padding: 12px; border: 1px solid var(--line); border-radius: 16px; background: #fff; }
+.cp-icon { width: 40px; height: 40px; border-radius: 12px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; background: var(--mint); color: var(--ink); }
+.cp-icon.is-top { background: var(--ink); color: var(--mint); }
+.cp-icon svg { width: 20px; height: 20px; }
+.cp-body { min-width: 0; flex: 1; }
+.cp-title { font-size: 14px; font-weight: 600; color: var(--ink); line-height: 1.3; }
+.cp-desc { font-size: 12px; color: var(--muted); margin-top: 2px; line-height: 1.4; }
+.cp-side { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; flex-shrink: 0; }
+.cp-match { font-size: 12px; font-weight: 700; color: #059669; white-space: nowrap; }
+.cp-select { font-size: 12px; font-weight: 600; padding: 5px 14px; border-radius: 999px; border: 1px solid var(--ink); color: var(--ink); background: #fff; min-height: 30px; }
+.cp-select:hover { background: var(--ink); color: #fff; }
+.cp-select.is-top, .cp-select[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.cp-select:disabled { opacity: .6; cursor: wait; }
+.cp-note { font-size: 12px; color: var(--muted); line-height: 1.5; padding: 16px 4px; }
+
+.cp-skeleton { height: 66px; border-radius: 16px; background: linear-gradient(90deg, #F1F5F9 25%, #E8EDF3 50%, #F1F5F9 75%); background-size: 200% 100%; animation: cpShimmer 1.2s linear infinite; }
+@keyframes cpShimmer { to { background-position: -200% 0; } }
+
+@media (max-width: 639px) {
+  .cp-select { min-height: 36px; }
+}

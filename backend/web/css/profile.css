@@ -1,0 +1,110 @@
+/* Tablet: fixed drawer, but a bit narrower and capped */
+
+/* Laptop and up: sidebar becomes a permanent, static column */
+
+/* Large desktop: slightly roomier sidebar */
+
+/* Visible keyboard focus on every interactive control. The .field rule above
+     swaps the outline for a ring, so this covers buttons, links and nav items. */
+
+a:focus-visible,
+  button:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 2px solid #10B981;
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+
+.sidebar a:focus-visible,
+  .sidebar button:focus-visible {
+    outline-color: var(--mint);
+  }
+
+/* Skip link: off-screen until focused. */
+
+.skip-link {
+    position: absolute;
+    left: 12px;
+    top: -60px;
+    z-index: 60;
+    background: var(--ink);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 10px 16px;
+    border-radius: 9999px;
+    transition: top 0.2s ease;
+  }
+
+.skip-link:focus { top: 12px; }
+
+/* Group headings inside the profile form. */
+
+.field-group + .field-group { margin-top: 22px; }
+
+.field-group > legend {
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    padding: 0 0 10px;
+  }
+
+#avatarPreview.has-photo { background-size: cover; background-repeat: no-repeat; }
+#avatarPreview.has-photo #avatarInitials { display: none; }
+
+/* Small-phone tightening (very narrow devices) */
+
+@media (max-width: 380px) {
+  .card-pad { padding: 16px !important; }
+}
+
+/* Boxed sections on the profile page */
+.field-group {
+  background: #F7F9FB;
+  border: 1px solid rgba(18, 24, 38, 0.06);
+  border-radius: 18px;
+  padding: 16px 18px 18px;
+}
+.field-group > legend { padding: 0 8px; margin-left: -8px; }
+
+.box-icon {
+  width: 30px; height: 30px; border-radius: 10px; flex-shrink: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--mint); color: var(--ink);
+}
+.count-pill {
+  min-width: 24px; text-align: center; padding: 3px 8px; border-radius: 999px;
+  background: rgba(18, 24, 38, 0.06); color: var(--muted); font-size: 12px; font-weight: 700;
+}
+
+.section-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; align-items: start; }
+@media (min-width: 900px) {
+  .section-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .section-grid > .section-box:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+
+.section-box, .score-box {
+  background: #fff;
+  border: 1px solid rgba(18, 24, 38, 0.08);
+  border-radius: 18px;
+  padding: 16px;
+  box-shadow: var(--shadow-soft);
+  transition: box-shadow .2s var(--ease), transform .2s var(--ease), border-color .2s var(--ease);
+}
+.section-box:hover { box-shadow: var(--shadow-card); border-color: rgba(18, 24, 38, 0.14); }
+.section-box .list > div {
+  background: #F7F9FB;
+  border: 1px solid rgba(18, 24, 38, 0.05);
+  border-radius: 12px;
+}
+
+.score-box { background: linear-gradient(135deg, #EEF7F6 0%, #F7FBFA 55%, #fff 100%); border-color: rgba(5, 150, 105, 0.18); }
+.score-ring {
+  --size: 64px;
+  width: var(--size); height: var(--size); border-radius: 50%; flex-shrink: 0;
+  background: conic-gradient(var(--success) calc(var(--pct) * 1%), rgba(18, 24, 38, 0.08) 0);
+  display: flex; align-items: center; justify-content: center; position: relative;
+}
+.score-ring::before { content: ""; position: absolute; inset: 6px; border-radius: 50%; background: #fff; }
+.score-ring span { position: relative; font-size: 14px; font-weight: 700; color: var(--ink); }

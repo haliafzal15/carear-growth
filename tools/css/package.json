@@ -1,0 +1,12 @@
+{
+  "name": "careercoach-frontend-build",
+  "private": true,
+  "description": "Build-time only: compiles Tailwind into backend/web/css/tailwind.css (committed, so deploys need no Node).",
+  "scripts": {
+    "build:css": "tailwindcss -c tailwind.config.js -i ../../backend/web/css/tailwind.src.css -o ../../backend/web/css/tailwind.css --minify",
+    "watch:css": "tailwindcss -c tailwind.config.js -i ../../backend/web/css/tailwind.src.css -o ../../backend/web/css/tailwind.css --watch"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.19"
+  }
+}

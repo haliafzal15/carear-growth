@@ -1,0 +1,165 @@
+{% extends "_layout.html" %}
+{% block title %}Build your profile{% endblock %}
+{% block head_css %}<link rel="stylesheet" href="/css/profile.css?v={{ asset_v }}">{% endblock %}
+
+{% block main %}
+<main id="main-content" tabindex="-1" class="app-main flex-1 relative px-4 sm:px-6 lg:px-8 py-6">
+  <div class="map-bg"></div>
+  <div class="relative z-10 w-full max-w-2xl lg:max-w-5xl content-col mx-auto space-y-5">
+
+    {% set banner_title = "Tell us about yourself" %}
+    {% set banner_subtitle = "We'll use this to personalize your university and scholarship matches." %}
+    {% include "_page_banner.html" %}
+
+            <div class="relative z-10 bg-white rounded-[24px] shadow-premium border border-white overflow-hidden">
+        
+
+        <div class="relative p-5 md:p-6 card-pad">
+
+          <div class="flex items-center gap-4 pb-4 mb-4 border-b border-slate-100">
+            <div id="avatarPreview" class="w-14 h-14 rounded-full bg-mint dot-map flex items-center justify-center text-brandDark font-bold text-base shrink-0 overflow-hidden bg-cover bg-center">
+              <span id="avatarInitials">{{ user_initials }}</span>
+            </div>
+            <div>
+              <p class="text-sm font-semibold text-brandDark">Profile picture</p>
+              <p class="text-xs text-brandGray mb-2">PNG or JPG, up to 5MB.</p>
+              <input type="file" id="photoInput" accept="image/png, image/jpeg" class="hidden">
+              <button type="button" id="uploadBtn" class="inline-flex items-center gap-1.5 bg-brandDark text-white text-xs font-semibold px-3 py-1.5 rounded-full hover:brightness-110 transition-all">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><circle cx="12" cy="13" r="3.5"/></svg>
+                Upload photo
+              </button>
+            </div>
+          </div>
+
+          <form id="profileForm" novalidate data-has-profile="{{ 1 if has_profile else 0 }}">
+            <p class="text-xs text-brandGray mb-4 flex items-center gap-1.5"><span class="text-rose-500 font-bold">*</span> Fields marked with an asterisk are mandatory.</p>
+
+            <div class="mb-5">
+              <label for="fullName" class="block text-xs font-semibold text-brandGray uppercase tracking-wide">Full name</label>
+              <input type="text" id="fullName" name="fullName" value="{{ user.full_name or '' }}" readonly aria-describedby="fullNameHint" class="field mt-1 w-full max-w-md rounded-lg px-3.5 py-2.5 text-sm text-brandDark bg-slate-50 cursor-not-allowed">
+              <p id="fullNameHint" class="text-xs text-brandGray mt-1">Synced from your account — not editable here.</p>
+            </div>
+
+            <fieldset class="field-group">
+              <legend>Academic background</legend>
+              <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-x-4 gap-y-3.5">
+              <div>
+                <label for="university" class="block text-xs font-semibold text-brandGray uppercase tracking-wide">Current university <span class="text-rose-500 font-bold">*</span></label>
+                <input type="text" id="university" name="university" required value="{{ profile.current_university if profile and profile.current_university is not none else '' }}" placeholder="e.g. FAST NUCES" class="field mt-1 w-full rounded-lg px-3.5 py-2.5 text-sm text-brandDark placeholder:text-slate-400 transition-all">
+              </div>
+              <div>
+                <label for="degree" class="block text-xs font-semibold text-brandGray uppercase tracking-wide">Degree program <span class="text-rose-500 font-bold">*</span></label>
+                <input type="text" id="degree" name="degree" required value="{{ profile.degree_program if profile and profile.degree_program is not none else '' }}" placeholder="BS Computer Science" class="field mt-1 w-full rounded-lg px-3.5 py-2.5 text-sm text-brandDark placeholder:text-slate-400 transition-all">
+              </div>
+              <div>
+                <label for="semester" class="block text-xs font-semibold text-brandGray uppercase tracking-wide">Semester <span class="text-rose-500 font-bold">*</span></label>
+                <input type="text" id="semester" name="semester" required value="{{ profile.semester if profile and profile.semester is not none else '' }}" placeholder="6th" class="field mt-1 w-full rounded-lg px-3.5 py-2.5 text-sm text-brandDark placeholder:text-slate-400 transition-all">
+              </div>
+              <div>
+                <label for="gpa" class="block text-xs font-semibold text-brandGray uppercase tracking-wide">GPA <span class="text-rose-500 font-bold">*</span></label>
+                <input type="number" step="0.01" min="2.0" max="4.0" id="gpa" name="gpa" required value="{{ profile.gpa if profile and profile.gpa is not none else '' }}" placeholder="3.4 (min 2.0)" class="field mt-1 w-full rounded-lg px-3.5 py-2.5 text-sm text-brandDark placeholder:text-slate-400 transition-all">
+                <p class="text-[11px] text-brandGray mt-1">Minimum 2.0 CGPA (degrees are not awarded below 2.0 CGPA).</p>
+              </div>
+              <div>
+                <label for="gpaScale" class="block text-xs font-semibold text-brandGray uppercase tracking-wide">GPA scale</label>
+                <input type="text" id="gpaScale" name="gpaScale" value="{{ profile.gpa_scale if profile and profile.gpa_scale is not none else '4.0' }}" placeholder="4.0" class="field mt-1 w-full rounded-lg px-3.5 py-2.5 text-sm text-brandDark placeholder:text-slate-400 transition-all">
+              </div>
+              <div>
+                <label for="graduationYear" class="block text-xs font-semibold text-brandGray uppercase tracking-wide">Graduation year <span class="text-rose-500 font-bold">*</span></label>
+                <input type="number" id="graduationYear" name="graduationYear" required min="1950" max="2100" value="{{ profile.graduation_year if profile and profile.graduation_year is not none else '' }}" placeholder="2027" class="field mt-1 w-full rounded-lg px-3.5 py-2.5 text-sm text-brandDark placeholder:text-slate-400 transition-all">
+              </div>
+              </div>
+
+            </fieldset>
+
+            <fieldset class="field-group">
+              <legend>Where you are based</legend>
+              <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-x-4 gap-y-3.5">
+              <div>
+                <label for="country" class="block text-xs font-semibold text-brandGray uppercase tracking-wide">Country of residence <span class="text-rose-500 font-bold">*</span></label>
+                <input type="text" id="country" name="country" required pattern="[A-Za-z]+([ '\-][A-Za-z]+)*" title="Only alphabets are allowed" value="{{ profile.country if profile and profile.country is not none else '' }}" placeholder="Pakistan" class="field mt-1 w-full rounded-lg px-3.5 py-2.5 text-sm text-brandDark placeholder:text-slate-400 transition-all">
+              </div>
+              <div>
+                <label for="nationality" class="block text-xs font-semibold text-brandGray uppercase tracking-wide">Nationality <span class="text-rose-500 font-bold">*</span></label>
+                <input type="text" id="nationality" name="nationality" required pattern="[A-Za-z]+([ '\-][A-Za-z]+)*" title="Only alphabets are allowed" value="{{ profile.nationality if profile and profile.nationality is not none else '' }}" placeholder="Pakistani" class="field mt-1 w-full rounded-lg px-3.5 py-2.5 text-sm text-brandDark placeholder:text-slate-400 transition-all">
+              </div>
+              </div>
+
+            </fieldset>
+          </form>
+
+          <div id="profileSections" class="section-grid mt-6">
+        {% set icons = {
+          "education": "M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.42A12 12 0 0112 21a12 12 0 01-6.16-10.42L12 14z",
+          "scholarships": "M12 8c-1.66 0-3 .9-3 2s1.34 2 3 2 3 .9 3 2-1.34 2-3 2m0-8V7m0 10v-1m9-4a9 9 0 11-18 0 9 9 0 0118 0z",
+          "certifications": "M9 12l2 2 4-4m5.62-4.02A11.96 11.96 0 0112 2.94a11.96 11.96 0 01-8.62 3.04A12 12 0 003 9c0 5.59 3.82 10.29 9 11.62 5.18-1.33 9-6.03 9-11.62 0-1.05-.13-2.07-.38-3.02z",
+          "awards": "M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.29 6.71L22 12l-6.71 2.29L13 21l-2.29-6.71L4 12l6.71-2.29L13 3z",
+          "work-experience": "M21 13.26V19a2 2 0 01-2 2H5a2 2 0 01-2-2v-5.74M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2M3 9a2 2 0 012-2h14a2 2 0 012 2v3a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"
+        } %}
+        {% for section in sections %}
+        <div class="section-box" data-section="{{ section.key }}">
+          <div class="section-head flex items-center gap-2.5 mb-3">
+            <span class="box-icon"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="{{ icons[section.key] }}"/></svg></span>
+            <h2 class="font-display text-base font-semibold text-brandDark flex-1">{{ section.title }}</h2>
+            <span class="count-pill">{{ section["items"] | length }}</span>
+            <button type="button" aria-label="Add {{ section.title | lower }}" {% if not has_profile %}disabled title="Save your profile first."{% endif %} class="add-btn inline-flex items-center gap-1.5 bg-brandDark text-white text-xs font-semibold px-3 py-1.5 rounded-full hover:brightness-110 transition-all disabled:opacity-40 disabled:cursor-not-allowed">+ Add</button>
+          </div>
+          <div class="list space-y-2">
+            {% for item in section["items"] %}
+            <div class="flex items-center justify-between gap-2 text-sm text-brandDark bg-brandBg/60 rounded-lg px-3 py-2" data-id="{{ item.id }}" data-item='{{ item.data | tojson }}'>
+              <span class="truncate">{{ item.summary }}</span>
+              <span class="flex items-center gap-2 shrink-0">
+                <button type="button" class="edit-btn text-xs font-semibold text-brandGray hover:text-brandDark">Edit</button>
+                <button type="button" class="delete-btn text-xs font-semibold text-red-500 hover:text-red-700">Delete</button>
+              </span>
+            </div>
+            {% else %}
+            <p class="text-xs text-brandGray">Nothing added yet.</p>
+            {% endfor %}
+          </div>
+          <form class="item-form hidden space-y-2.5 mt-3 pt-3 border-t border-slate-100"></form>
+        </div>
+        {% endfor %}
+          </div>
+
+          <div id="latestScoreCard" class="score-box mt-6">
+            <div class="flex items-center gap-2 mb-3">
+              <span class="box-icon"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg></span>
+              <h2 class="font-display text-base font-semibold text-brandDark">Latest skill score</h2>
+            </div>
+            <div id="latestScoreContent" class="text-sm text-brandGray">
+              {% if not has_profile %}
+              <p>Save your profile first, then take the skill verification test to see your score here.</p>
+              {% elif not latest %}
+              <p>No test taken yet. <a href="/app/skill-verification" class="font-semibold text-brandDark underline">Take the skill verification test</a> to get your score.</p>
+              {% else %}
+              <div class="flex items-center gap-4">
+                <div class="score-ring" style="--pct: {{ latest.percent }}"><span>{{ latest.percent }}%</span></div>
+                <div class="min-w-0 flex-1">
+                  <p class="text-sm font-semibold text-brandDark">{{ latest.correct }} / {{ latest.total }} correct</p>
+                  <p class="text-xs text-brandGray mt-0.5">{{ latest.date }}</p>
+                  <a href="/app/skill-verification" class="inline-block mt-2 text-xs font-semibold text-brandDark underline">Retake the test</a>
+                </div>
+              </div>
+              {% endif %}
+            </div>
+          </div>
+
+          <!-- Bottom Save & Continue bar -->
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-5 mt-6 border-t border-slate-100">
+            <p id="formStatus" role="status" aria-live="polite" class="text-xs text-emerald-600 font-semibold h-4 opacity-0 transition-opacity"></p>
+            <button type="submit" form="profileForm" id="saveAndContinueBtn" class="cta-btn text-white px-6 py-2.5 rounded-full text-sm font-semibold transition-all flex items-center justify-center gap-1.5 ml-auto">
+              Save & Continue &rarr;
+            </button>
+          </div>
+        </div>
+      </div>
+
+  </div>
+</main>
+{% endblock %}
+
+{% block scripts %}
+<script src="/js/child-resource-section.js?v={{ asset_v }}"></script>
+<script src="/js/profile.js?v={{ asset_v }}"></script>
+{% endblock %}

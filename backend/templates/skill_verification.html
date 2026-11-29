@@ -1,0 +1,229 @@
+{% extends "_layout.html" %}
+{% block title %}Skill verification{% endblock %}
+{% block head_css %}<link rel="stylesheet" href="/css/skill_verification.css?v={{ asset_v }}">{% endblock %}
+
+{% block main %}
+<main class="app-main flex-1 relative px-4 sm:px-6 py-6">
+  <div class="map-bg"></div>
+  <div class="relative z-10 w-full content-col max-w-6xl mx-auto space-y-5">
+
+    {% set banner_title = "Skill verification" %}
+    {% set banner_subtitle = "Skills come from your profile. Attempt a short AI-generated test to verify them." %}
+    {% include "_page_banner.html" %}
+
+    <!-- ===== VIEW: main (skills) ===== -->
+    <div id="main-view" class="space-y-5">
+
+      <!-- Stat tiles -->
+      {% set best = (attempts | map(attribute="percentage") | max) if attempts else none %}
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        <div class="stat-tile">
+          <span class="stat-icon"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg></span>
+          <p class="stat-value">{{ skills | length }}</p>
+          <p class="stat-label">Skills added</p>
+        </div>
+        <div class="stat-tile">
+          <span class="stat-icon"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></span>
+          <p class="stat-value">{{ attempts | length }}</p>
+          <p class="stat-label">Recent tests</p>
+        </div>
+        <div class="stat-tile">
+          <span class="stat-icon"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.29 6.71L22 12l-6.71 2.29L13 21l-2.29-6.71L4 12l6.71-2.29L13 3z"/></svg></span>
+          <p class="stat-value">{% if best is not none %}{{ best }}%{% else %}—{% endif %}</p>
+          <p class="stat-label">Best score</p>
+        </div>
+        <div class="stat-tile stat-tile-accent">
+          <span class="stat-icon"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></span>
+          <p class="stat-value">{% if attempts %}{{ attempts[0].percentage }}%{% else %}—{% endif %}</p>
+          <p class="stat-label">Latest score</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-5 gap-5 items-start">
+
+        <!-- Your skills -->
+        <section class="panel lg:col-span-3">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div class="flex items-center gap-3">
+              <h2 class="font-display font-semibold text-base text-brandDark">Your skills</h2>
+              <button type="button" id="skill-add-btn" aria-label="Add your skills" class="inline-flex items-center gap-1.5 bg-brandDark text-white text-xs font-semibold px-3 py-1.5 rounded-full hover:brightness-110 transition-all disabled:opacity-40 disabled:cursor-not-allowed">+ Add</button>
+            </div>
+            <button type="button" id="attempt-test-btn" {% if not skills %}disabled{% endif %} class="cta-btn text-white px-5 py-2.5 rounded-full text-sm font-semibold transition-all whitespace-nowrap shrink-0">
+              Attempt test →
+            </button>
+          </div>
+          <div id="skills-list">
+            <div class="list grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {% for s in skills %}
+              {% set lvl = {"Beginner": 1, "Intermediate": 2, "Advanced": 3, "Expert": 4}.get(s.level, 1) %}
+              <div class="skill-card" data-id="{{ s.id }}" data-name="{{ s.name }}" data-level="{{ s.level }}">
+                <div class="flex items-start justify-between gap-2">
+                  <p class="text-sm font-semibold text-brandDark break-words min-w-0">{{ s.name }}</p>
+                  <span class="level-pill shrink-0">{{ s.level }}</span>
+                </div>
+                <div class="level-meter mt-3" aria-hidden="true">
+                  {% for i in range(1, 5) %}<span class="{{ 'on' if i <= lvl else '' }}"></span>{% endfor %}
+                </div>
+                <div class="flex items-center gap-3 mt-3">
+                  <button type="button" class="edit-btn text-xs font-semibold text-brandGray hover:text-brandDark">Edit</button>
+                  <button type="button" class="delete-btn text-xs font-semibold text-red-500 hover:text-red-700">Delete</button>
+                </div>
+              </div>
+              {% else %}
+              <div class="empty-note sm:col-span-2">
+                <p class="text-sm font-semibold text-brandDark">No skills yet</p>
+                <p class="text-xs text-brandGray mt-1">Add the skills you want verified, then attempt the test.</p>
+              </div>
+              {% endfor %}
+            </div>
+            <form id="skill-form" class="hidden space-y-2.5 mt-4 pt-4 border-t border-slate-100">
+            <div>
+              <label for="field-skill_name" class="text-xs font-semibold text-brandGray uppercase tracking-wide">Skill</label>
+              <input type="text" id="field-skill_name" required class="field mt-1 w-full rounded-lg px-3 py-2 text-sm text-brandDark">
+            </div>
+            <div>
+              <label for="field-proficiency_level" class="text-xs font-semibold text-brandGray uppercase tracking-wide">Proficiency</label>
+              <select id="field-proficiency_level" class="field mt-1 w-full rounded-lg px-3 py-2 text-sm text-brandDark">
+                {% for level in levels %}<option value="{{ level }}">{{ level }}</option>{% endfor %}
+              </select>
+            </div>
+            <div class="flex items-center justify-end gap-2 pt-1">
+              <button type="button" id="skill-cancel-btn" class="text-sm font-semibold text-brandGray hover:text-brandDark px-3 py-2">Cancel</button>
+              <button type="submit" class="text-sm font-semibold text-white bg-brandDark px-4 py-2 rounded-full hover:brightness-110">Save</button>
+            </div>
+          </form>
+          </div>
+        </section>
+
+        <div class="lg:col-span-2 space-y-5">
+
+          <!-- How the test works -->
+          <section class="panel panel-mint">
+            <h2 class="font-display font-semibold text-base text-brandDark mb-3">How the test works</h2>
+            <ul class="space-y-2.5 text-sm text-brandDark">
+              <li class="flex items-start gap-2.5"><span class="dot"></span><span><b>15 questions</b> — quantitative, general knowledge, verbal &amp; English, plus your own skills.</span></li>
+              <li class="flex items-start gap-2.5"><span class="dot"></span><span><b>About 15 minutes</b>, no going back to earlier questions.</span></li>
+              <li class="flex items-start gap-2.5"><span class="dot"></span><span>AI writes the questions from the skills you list.</span></li>
+            </ul>
+          </section>
+
+          <!-- Score history -->
+          <section class="panel">
+            <h2 class="font-display font-semibold text-base text-brandDark mb-3">Score history</h2>
+            {% if not attempts %}<p class="text-sm text-brandGray">No attempts yet. Finish a test to see your scores here.</p>{% endif %}
+            <div id="history-list" class="space-y-2.5">
+              {% for a in attempts %}
+              <div class="history-row">
+                <div class="flex items-center justify-between gap-3">
+                  <p class="text-sm font-semibold text-brandDark">{{ a.correct }} / {{ a.total }}</p>
+                  <span class="badge {{ 'badge-success' if a.percentage >= 60 else 'badge-warning' }}">{{ a.percentage }}%</span>
+                </div>
+                <div class="progress mt-2"><span style="width: {{ a.percentage }}%"></span></div>
+                <p class="text-xs text-brandGray mt-2">Work on: {{ a.weak_areas }}</p>
+                <p class="text-xs text-brandGray mt-0.5"><time datetime="{{ a.created_at.isoformat() }}" data-local>{{ a.created_at.strftime("%b %d, %Y, %H:%M") }} UTC</time></p>
+              </div>
+              {% endfor %}
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+
+    <div class="max-w-2xl mx-auto">
+        <!-- ===== VIEW: guidelines ===== -->
+        <div id="guidelines-view" class="hidden">
+          <div class="bg-white rounded-2xl card-pad p-6 md:p-8 shadow-premium border border-white/60">
+            <h2 class="font-display text-2xl font-bold text-brandDark mb-2">Before you start</h2>
+            <p class="text-sm text-brandGray mb-5">This test uses the skills you've added above as context. It has 15 questions: 2 quantitative, 2 general knowledge, 1 verbal and English, and 10 questions testing your listed skills directly. Read the guidelines, then start when you are ready.</p>
+            <ul class="text-sm text-brandDark space-y-2.5 mb-6 list-disc pl-5">
+              <li>There are <span class="font-semibold">15 multiple-choice questions</span>.</li>
+              <li><span class="font-semibold">2 Quantitative</span>, <span class="font-semibold">2 General knowledge</span>, <span class="font-semibold">1 Verbal and English</span>, and <span class="font-semibold">10 on your listed skills</span>.</li>
+              <li>You have about <span class="font-semibold">15 minutes</span>. Unanswered questions score as incorrect when time runs out.</li>
+              <li>You cannot go back to a previous question.</li>
+              <li>Your score, percentage, and skills to work on are saved in <span class="font-semibold">Score history</span>.</li>
+            </ul>
+            <div class="flex flex-col sm:flex-row gap-3">
+              <button type="button" id="guidelines-start-btn" class="cta-btn text-white px-5 py-2.5 rounded-lg text-sm font-semibold">Start test</button>
+              <button type="button" id="guidelines-cancel-btn" class="bg-white border border-slate-200 text-brandDark px-5 py-2.5 rounded-lg text-sm font-semibold hover:bg-slate-50">Cancel</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===== VIEW: loading (AI generating quiz) ===== -->
+        <div id="loading-view" class="hidden">
+          <div class="bg-white rounded-2xl p-10 shadow-premium border border-white/60 flex flex-col items-center justify-center text-center gap-4">
+            <div id="loading-spinner" class="w-10 h-10 rounded-full border-[3px] border-brandBg border-t-brandDark animate-spin"></div>
+            <p id="loading-text" class="text-sm font-semibold text-brandDark">Generating your test…</p>
+            <p class="text-xs text-brandGray max-w-xs">Putting together 15 questions: quantitative, general knowledge, verbal &amp; English, and your listed skills.</p>
+            <div id="loading-error" class="hidden flex-col items-center gap-3">
+              <p class="text-sm text-rose-600 font-semibold">Couldn't generate a test just now.</p>
+              <div class="flex gap-3">
+                <button type="button" id="loading-retry-btn" class="cta-btn text-white px-5 py-2 rounded-full text-sm font-semibold">Try again</button>
+                <button type="button" id="loading-cancel-btn" class="bg-white border border-slate-200 text-brandDark px-5 py-2 rounded-full text-sm font-semibold hover:bg-slate-50">Cancel</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===== VIEW: quiz ===== -->
+        <div id="quiz-view" class="hidden">
+          <div class="flex items-center justify-between mb-6">
+            <button id="quiz-exit" class="text-sm font-semibold text-brandGray hover:text-brandDark transition-colors flex items-center gap-1.5">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+              Exit test
+            </button>
+            <span id="quiz-timer" class="text-sm font-semibold text-brandDark bg-white px-3 py-1.5 rounded-full shadow-sm border border-slate-200">15:00</span>
+          </div>
+
+          <div class="w-full h-1.5 bg-white rounded-full overflow-hidden mb-8 border border-slate-200">
+            <div id="quiz-progress" class="progress-bar-fill h-full bg-brandDark rounded-full" style="width: 0%"></div>
+          </div>
+
+          <p id="quiz-subject-label" class="text-xs font-semibold text-brandGray uppercase tracking-wide mb-2"></p>
+          <p id="quiz-question-count" class="text-xs text-brandGray mb-4"></p>
+
+          <div class="bg-white rounded-2xl p-6 md:p-8 shadow-premium border border-white/60 mb-6">
+            <h2 id="quiz-question" class="font-display text-xl md:text-2xl text-brandDark leading-snug mb-6"></h2>
+            <div id="quiz-options" class="space-y-3"></div>
+          </div>
+
+          <div class="flex items-center justify-end">
+            <button id="quiz-next" class="cta-btn text-white px-6 py-2.5 rounded-full text-sm font-semibold transition-all" disabled>
+              Next →
+            </button>
+          </div>
+        </div>
+
+        <!-- ===== VIEW: results ===== -->
+        <div id="results-view" class="hidden">
+          <div class="text-center mb-8">
+            <p class="text-xs font-semibold text-brandGray uppercase tracking-wide mb-3" id="results-subject-label"></p>
+            <div class="w-24 h-24 rounded-full bg-white shadow-premium border border-white/60 mx-auto flex items-center justify-center font-bold text-3xl text-brandDark mb-4" id="results-score">—</div>
+            <h2 class="font-display text-2xl md:text-3xl text-brandDark mb-2" id="results-headline"></h2>
+            <p class="text-brandGray text-sm md:text-base max-w-md mx-auto" id="results-subtext"></p>
+          </div>
+
+          <div class="bg-white rounded-2xl p-6 shadow-premium border border-white/60 mb-6">
+            <h3 class="font-bold text-sm text-brandDark mb-1">Skills to work on</h3>
+            <p class="text-xs text-brandGray mb-3">Sections you scored below 60%.</p>
+            <div id="results-weak" class="text-sm text-brandDark mb-4"></div>
+            <h3 class="font-bold text-sm text-brandDark mb-4">Section scores</h3>
+            <div id="results-review" class="space-y-3 text-sm"></div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+            <button id="results-retake" class="bg-white text-brandDark border border-slate-200 px-6 py-3 rounded-full text-sm font-semibold shadow-sm hover:bg-slate-50 transition-all w-full sm:w-auto">
+              Retake this test
+            </button>
+            <button id="results-continue" class="cta-btn text-white px-6 py-3 rounded-full text-sm font-semibold transition-all w-full sm:w-auto">
+              Back to skills →
+            </button>
+          </div>
+        </div>
+
+    </div>
+  </div>
+</main>
+{% endblock %}
+
+{% block scripts %}<script src="/js/skill_verification.js?v={{ asset_v }}"></script>{% endblock %}

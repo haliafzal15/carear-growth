@@ -1,0 +1,10 @@
+{# Dark page header. Usage: {% include "_page_banner.html" %} after setting banner_title / banner_subtitle #}
+<header class="page-banner p-6 md:p-8">
+  <div class="map-bg-light"></div>
+  <div class="absolute inset-0 grain opacity-20 pointer-events-none"></div>
+  <div class="relative z-10 max-w-xl">
+    {% if banner_back %}<a href="{{ banner_back.href }}" class="hidden md:inline-flex items-center gap-1 text-xs font-semibold text-slate-300 hover:text-white transition-colors mb-3">&larr; {{ banner_back.label }}</a>{% endif %}
+    <h1 class="font-display text-2xl md:text-3xl font-bold text-white leading-tight mb-1.5">{{ banner_title }}</h1>
+    {% if banner_subtitle %}<p class="text-slate-300 text-sm">{{ banner_subtitle }}</p>{% endif %}
+  </div>
+</header>

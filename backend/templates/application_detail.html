@@ -1,0 +1,123 @@
+{% extends "_layout.html" %}
+{% block title %}Application{% endblock %}
+{% block head_css %}<link rel="stylesheet" href="/css/applications.css?v={{ asset_v }}">{% endblock %}
+{% block body_class %}applications-page{% endblock %}
+
+{% macro checklist_row(item, index) %}
+<div class="checklist-item next-step-item" data-item-id="{{ item.id }}">
+  <span class="next-step-num{{ ' is-done' if item.is_completed }}">{{ index }}</span>
+  <div class="min-w-0 flex-1 self-center">
+    <p class="checklist-label text-sm font-semibold break-words {{ 'text-brandGray line-through' if item.is_completed else 'text-brandDark' }}">{{ item.label }}</p>
+  </div>
+  <label class="check-toggle self-center" aria-label="Mark requirement complete">
+    <input type="checkbox" class="checklist-toggle" {{ 'checked' if item.is_completed }}>
+    <span class="check-toggle-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span>
+  </label>
+  <button type="button" class="checklist-remove text-brandGray hover:text-red-600 transition-colors text-sm font-semibold shrink-0 self-center" aria-label="Remove requirement">&times;</button>
+</div>
+{% endmacro %}
+
+{% block main %}
+{% set u = app.university %}
+<main class="app-main flex-1 relative overflow-y-auto px-4 sm:px-6 py-6">
+  <div class="map-bg"></div>
+  <div class="content-col relative z-10 max-w-6xl mx-auto space-y-5 pb-10">
+
+    {% set banner_title = "Application Roadmap" %}
+    {% set banner_subtitle = "Your personalized guide from application to admission" %}
+    {% set banner_back = {"href": "/app/applications", "label": "My Applications"} %}
+    {% include "_page_banner.html" %}
+
+    <div class="space-y-5" id="appDetail" data-app-id="{{ app.id }}">
+
+      <section class="application-summary bg-white rounded-[20px] shadow-premium p-5 md:p-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-6 md:divide-x md:divide-slate-100">
+          <div class="university-details flex items-start gap-3">
+            <div class="shrink-0">
+              <div class="relative w-10 h-10 shrink-0">
+                <div class="w-10 h-10 rounded-xl bg-brandDark text-mint flex items-center justify-center text-xs font-bold">{{ u.name | uni_initials }}</div>
+                {% if u.logo_url %}<img src="{{ u.logo_url }}" alt="" loading="lazy" onerror="this.remove()" class="absolute inset-0 w-full h-full rounded-xl object-contain bg-white border border-slate-100 p-1">{% endif %}
+              </div>
+            </div>
+            <div class="min-w-0">
+              <p class="text-base font-bold text-brandDark">{{ u.name }}</p>
+              {% set program_name = app.program.title if app.program else ('Any program' if app.scholarship else none) %}
+              {% if program_name %}<p class="text-sm text-brandGray mt-0.5"><span class="font-semibold text-brandDark">Program:</span> {{ program_name }}</p>{% endif %}
+              <p class="text-xs text-brandGray mt-1.5">Location: {{ u.country }}{% if u.state %}, {{ u.state }}{% endif %}</p>
+              <div class="mt-3">
+                {% set target_url = u.website_url if u.website_url else "https://www.google.com/search?q=" ~ (u.name | urlencode) ~ "+official+website" %}
+                <a href="{{ target_url }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-semibold text-brandDark border border-slate-200 px-3 py-1.5 rounded-full hover:bg-slate-50 transition-colors" aria-label="Apply to University">Apply</a>
+              </div>
+            </div>
+          </div>
+
+          {% if app.scholarship %}
+          <div class="md:pl-6 flex items-start gap-3">
+            <div class="w-11 h-11 rounded-xl bg-mint/70 text-brandDark flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15l-3.09 1.63.59-3.43L7 10.87l3.45-.5L12 7.25l1.55 3.12 3.45.5-2.5 2.33.59 3.43L12 15zM5 21h14"/></svg>
+            </div>
+            <div class="min-w-0">
+              <p class="text-xs font-semibold uppercase tracking-wide text-brandGray">Scholarship</p>
+              <p class="text-sm font-semibold text-brandDark mt-1">{{ app.scholarship.title }}</p>
+              {% if app.scholarship.amount is not none %}<p class="text-sm text-brandGray mt-1.5"><span class="font-semibold text-brandDark">Award:</span> {{ app.scholarship.amount | money }}</p>{% endif %}
+              <div class="mt-2.5">
+                <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200/60 rounded-full px-2.5 py-1">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                  <span>{{ app.scholarship.timeframe or app.timeframe or 'Valid until 2027' }}</span>
+                </span>
+              </div>
+            </div>
+          </div>
+          {% elif app.timeframe or u.scholarship_timeframe %}
+          <div class="md:pl-6 flex items-start gap-3">
+            <div class="w-11 h-11 rounded-xl bg-mint/70 text-brandDark flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15l-3.09 1.63.59-3.43L7 10.87l3.45-.5L12 7.25l1.55 3.12 3.45.5-2.5 2.33.59 3.43L12 15zM5 21h14"/></svg>
+            </div>
+            <div class="min-w-0">
+              <p class="text-xs font-semibold uppercase tracking-wide text-brandGray">Scholarship Timeframe</p>
+              <p class="text-sm font-semibold text-brandDark mt-1">{{ u.name }} Scholarship</p>
+              <div class="mt-2.5">
+                <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200/60 rounded-full px-2.5 py-1">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                  <span>{{ app.timeframe or u.scholarship_timeframe or 'Valid until 2027' }}</span>
+                </span>
+              </div>
+            </div>
+          </div>
+          {% endif %}
+        </div>
+        <div class="flex items-center justify-between gap-3 mt-5 pt-4 border-t border-slate-100">
+          <span id="appStatusBadge" class="text-xs font-semibold px-2.5 py-1 rounded-full {{ 'bg-emerald-100 text-emerald-700' if app.status == 'submitted' else 'bg-mint text-brandDark' }}">{{ 'Submitted' if app.status == 'submitted' else 'In progress' }}</span>
+          <div class="flex items-center gap-2">
+            <button type="button" id="markSubmittedBtn" class="{{ 'hidden ' if app.status == 'submitted' }}text-xs font-semibold text-white bg-brandDark px-3.5 py-2 rounded-full hover:brightness-110 transition-all">Mark as completed</button>
+            <button type="button" id="removeAppBtn" class="text-xs font-semibold text-brandGray hover:text-red-600 transition-colors px-2">Remove</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="application-progress bg-white rounded-[20px] shadow-premium p-5 md:p-6">
+        <div class="flex items-center justify-between mb-2">
+          <h2 class="text-sm font-semibold text-brandDark">Application Progress</h2>
+          <span id="progressPercent" class="text-sm font-bold text-brandDark">{{ progress_percent }}%</span>
+        </div>
+        <div class="progress"><span id="progressBarFill" style="width:{{ progress_percent }}%"></span></div>
+        <p id="progressSummary" class="text-xs text-brandGray mt-2">{% if app.total_count > 0 %}{{ app.completed_count }} of {{ app.total_count }} requirements done{% else %}Add requirements to start tracking progress{% endif %}</p>
+      </section>
+
+      <div>
+        <section class="documents-card bg-white rounded-[20px] shadow-premium p-5 md:p-6">
+          <h2 class="text-sm font-semibold text-brandDark mb-4">Requirements checklist</h2>
+
+          <div id="checklistList" class="space-y-2.5">
+            {% for item in app.checklist_items %}{{ checklist_row(item, loop.index) }}{% endfor %}
+          </div>
+          <p id="checklistEmpty" class="{{ 'hidden ' if app.checklist_items }}text-sm text-brandGray">No requirements listed for this application.</p>
+        </section>
+      </div>
+
+    </div>
+  </div>
+</main>
+{% endblock %}
+
+{% block scripts %}<script src="/js/application-detail.js?v={{ asset_v }}"></script>{% endblock %}

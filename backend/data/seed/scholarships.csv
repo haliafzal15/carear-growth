@@ -1,0 +1,241 @@
+university_name,country,program_title,title,description,amount,deadline
+Massachusetts Institute of Technology,United States,,Massachusetts Institute of Technology International Merit Scholarship,Merit-based tuition award for high-achieving international students.,9000,2026-08-20
+Massachusetts Institute of Technology,United States,Computer Science,Massachusetts Institute of Technology Computer Science Excellence Award,Need-and-merit award for admitted Computer Science students.,13500,
+Stanford University,United States,,Stanford University International Merit Scholarship,Merit-based tuition award for high-achieving international students.,9000,2026-10-15
+Stanford University,United States,Electrical Engineering,Stanford University Electrical Engineering Excellence Award,Need-and-merit award for admitted Electrical Engineering students.,12800,2026-10-31
+Harvard University,United States,,Harvard University International Merit Scholarship,Merit-based tuition award for high-achieving international students.,9000,2026-11-20
+Harvard University,United States,Economics,Harvard University Economics Excellence Award,Need-and-merit award for admitted Economics students.,11500,2026-12-15
+California Institute of Technology,United States,,California Institute of Technology International Merit Scholarship,Merit-based tuition award for high-achieving international students.,9000,2026-08-20
+California Institute of Technology,United States,Biotechnology,California Institute of Technology Biotechnology Excellence Award,Need-and-merit award for admitted Biotechnology students.,13500,2027-01-31
+"University of California, Berkeley",United States,,"University of California, Berkeley International Merit Scholarship",Merit-based tuition award for high-achieving international students.,9000,2027-03-15
+"University of California, Berkeley",United States,Architecture,"University of California, Berkeley Architecture Excellence Award",Need-and-merit award for admitted Architecture students.,12800,2027-05-01
+Princeton University,United States,,Princeton University International Merit Scholarship,Merit-based tuition award for high-achieving international students.,9000,2026-09-28
+Princeton University,United States,Public Health,Princeton University Public Health Excellence Award,Need-and-merit award for admitted Public Health students.,12200,
+University of Oxford,United Kingdom,,University of Oxford International Merit Scholarship,Merit-based tuition award for high-achieving international students.,5200,2026-10-15
+University of Oxford,United Kingdom,Computer Science,University of Oxford Computer Science Excellence Award,Need-and-merit award for admitted Computer Science students.,7800,2026-10-31
+University of Cambridge,United Kingdom,,University of Cambridge International Merit Scholarship,Merit-based tuition award for high-achieving international students.,5200,2026-11-20
+University of Cambridge,United Kingdom,Electrical Engineering,University of Cambridge Electrical Engineering Excellence Award,Need-and-merit award for admitted Electrical Engineering students.,7400,2026-12-15
+Imperial College London,United Kingdom,,Imperial College London International Merit Scholarship,Merit-based tuition award for high-achieving international students.,5200,2026-09-28
+Imperial College London,United Kingdom,Economics,Imperial College London Economics Excellence Award,Need-and-merit award for admitted Economics students.,6600,2027-01-31
+UCL,United Kingdom,,UCL International Merit Scholarship,Merit-based tuition award for high-achieving international students.,5200,2027-03-15
+UCL,United Kingdom,Biotechnology,UCL Biotechnology Excellence Award,Need-and-merit award for admitted Biotechnology students.,7800,2027-05-01
+University of Edinburgh,United Kingdom,,University of Edinburgh International Merit Scholarship,Merit-based tuition award for high-achieving international students.,5200,2026-08-20
+University of Edinburgh,United Kingdom,Architecture,University of Edinburgh Architecture Excellence Award,Need-and-merit award for admitted Architecture students.,7400,
+King's College London,United Kingdom,,King's College London International Merit Scholarship,Merit-based tuition award for high-achieving international students.,5200,2026-10-15
+King's College London,United Kingdom,Public Health,King's College London Public Health Excellence Award,Need-and-merit award for admitted Public Health students.,7000,2026-10-31
+University of Toronto,Canada,,University of Toronto International Merit Scholarship,Merit-based tuition award for high-achieving international students.,4800,2026-11-20
+University of Toronto,Canada,Computer Science,University of Toronto Computer Science Excellence Award,Need-and-merit award for admitted Computer Science students.,7200,2026-12-15
+McGill University,Canada,,McGill University International Merit Scholarship,Merit-based tuition award for high-achieving international students.,4800,2026-08-20
+McGill University,Canada,Electrical Engineering,McGill University Electrical Engineering Excellence Award,Need-and-merit award for admitted Electrical Engineering students.,6800,2027-01-31
+University of British Columbia,Canada,,University of British Columbia International Merit Scholarship,Merit-based tuition award for high-achieving international students.,4800,2027-03-15
+University of British Columbia,Canada,Economics,University of British Columbia Economics Excellence Award,Need-and-merit award for admitted Economics students.,6100,2027-05-01
+University of Alberta,Canada,,University of Alberta International Merit Scholarship,Merit-based tuition award for high-achieving international students.,4800,2026-09-28
+University of Alberta,Canada,Biotechnology,University of Alberta Biotechnology Excellence Award,Need-and-merit award for admitted Biotechnology students.,7200,
+University of Waterloo,Canada,,University of Waterloo International Merit Scholarship,Merit-based tuition award for high-achieving international students.,4800,2026-10-15
+University of Waterloo,Canada,Architecture,University of Waterloo Architecture Excellence Award,Need-and-merit award for admitted Architecture students.,6800,2026-10-31
+McMaster University,Canada,,McMaster University International Merit Scholarship,Merit-based tuition award for high-achieving international students.,4800,2026-11-20
+McMaster University,Canada,Public Health,McMaster University Public Health Excellence Award,Need-and-merit award for admitted Public Health students.,6500,2026-12-15
+University of Melbourne,Australia,,University of Melbourne International Merit Scholarship,Merit-based tuition award for high-achieving international students.,6000,2026-09-28
+University of Melbourne,Australia,Computer Science,University of Melbourne Computer Science Excellence Award,Need-and-merit award for admitted Computer Science students.,9000,2027-01-31
+University of Sydney,Australia,,University of Sydney International Merit Scholarship,Merit-based tuition award for high-achieving international students.,6000,2027-03-15
+University of Sydney,Australia,Electrical Engineering,University of Sydney Electrical Engineering Excellence Award,Need-and-merit award for admitted Electrical Engineering students.,8600,2027-05-01
+Australian National University,Australia,,Australian National University International Merit Scholarship,Merit-based tuition award for high-achieving international students.,6000,2026-08-20
+Australian National University,Australia,Economics,Australian National University Economics Excellence Award,Need-and-merit award for admitted Economics students.,7600,
+University of Queensland,Australia,,University of Queensland International Merit Scholarship,Merit-based tuition award for high-achieving international students.,6000,2026-10-15
+University of Queensland,Australia,Biotechnology,University of Queensland Biotechnology Excellence Award,Need-and-merit award for admitted Biotechnology students.,9000,2026-10-31
+UNSW Sydney,Australia,,UNSW Sydney International Merit Scholarship,Merit-based tuition award for high-achieving international students.,6000,2026-11-20
+UNSW Sydney,Australia,Architecture,UNSW Sydney Architecture Excellence Award,Need-and-merit award for admitted Architecture students.,8600,2026-12-15
+Monash University,Australia,,Monash University International Merit Scholarship,Merit-based tuition award for high-achieving international students.,6000,2026-08-20
+Monash University,Australia,Public Health,Monash University Public Health Excellence Award,Need-and-merit award for admitted Public Health students.,8100,2027-01-31
+Technical University of Munich,Germany,,Technical University of Munich International Merit Scholarship,Merit-based tuition award for high-achieving international students.,500,2027-03-15
+Technical University of Munich,Germany,Computer Science,Technical University of Munich Computer Science Excellence Award,Need-and-merit award for admitted Computer Science students.,800,2027-05-01
+Ludwig Maximilian University of Munich,Germany,,Ludwig Maximilian University of Munich International Merit Scholarship,Merit-based tuition award for high-achieving international students.,500,2026-09-28
+Ludwig Maximilian University of Munich,Germany,Electrical Engineering,Ludwig Maximilian University of Munich Electrical Engineering Excellence Award,Need-and-merit award for admitted Electrical Engineering students.,700,
+Heidelberg University,Germany,,Heidelberg University International Merit Scholarship,Merit-based tuition award for high-achieving international students.,500,2026-10-15
+Heidelberg University,Germany,Economics,Heidelberg University Economics Excellence Award,Need-and-merit award for admitted Economics students.,600,2026-10-31
+Humboldt University of Berlin,Germany,,Humboldt University of Berlin International Merit Scholarship,Merit-based tuition award for high-achieving international students.,500,2026-11-20
+Humboldt University of Berlin,Germany,Biotechnology,Humboldt University of Berlin Biotechnology Excellence Award,Need-and-merit award for admitted Biotechnology students.,800,2026-12-15
+RWTH Aachen University,Germany,,RWTH Aachen University International Merit Scholarship,Merit-based tuition award for high-achieving international students.,500,2026-09-28
+RWTH Aachen University,Germany,Architecture,RWTH Aachen University Architecture Excellence Award,Need-and-merit award for admitted Architecture students.,700,2027-01-31
+Free University of Berlin,Germany,,Free University of Berlin International Merit Scholarship,Merit-based tuition award for high-achieving international students.,500,2027-03-15
+Free University of Berlin,Germany,Public Health,Free University of Berlin Public Health Excellence Award,Need-and-merit award for admitted Public Health students.,700,2027-05-01
+Sorbonne University,France,,Sorbonne University International Merit Scholarship,Merit-based tuition award for high-achieving international students.,1400,2026-08-20
+Sorbonne University,France,Computer Science,Sorbonne University Computer Science Excellence Award,Need-and-merit award for admitted Computer Science students.,2100,
+PSL University,France,,PSL University International Merit Scholarship,Merit-based tuition award for high-achieving international students.,1400,2026-10-15
+PSL University,France,Electrical Engineering,PSL University Electrical Engineering Excellence Award,Need-and-merit award for admitted Electrical Engineering students.,2000,2026-10-31
+Sciences Po,France,,Sciences Po International Merit Scholarship,Merit-based tuition award for high-achieving international students.,1400,2026-11-20
+Sciences Po,France,Economics,Sciences Po Economics Excellence Award,Need-and-merit award for admitted Economics students.,1800,2026-12-15
+Ecole Polytechnique,France,,Ecole Polytechnique International Merit Scholarship,Merit-based tuition award for high-achieving international students.,1400,2026-08-20
+Ecole Polytechnique,France,Biotechnology,Ecole Polytechnique Biotechnology Excellence Award,Need-and-merit award for admitted Biotechnology students.,2100,2027-01-31
+HEC Paris,France,,HEC Paris International Merit Scholarship,Merit-based tuition award for high-achieving international students.,1400,2027-03-15
+HEC Paris,France,Architecture,HEC Paris Architecture Excellence Award,Need-and-merit award for admitted Architecture students.,2000,2027-05-01
+Universite Paris-Saclay,France,,Universite Paris-Saclay International Merit Scholarship,Merit-based tuition award for high-achieving international students.,1400,2026-09-28
+Universite Paris-Saclay,France,Public Health,Universite Paris-Saclay Public Health Excellence Award,Need-and-merit award for admitted Public Health students.,1900,
+University of Amsterdam,Netherlands,,University of Amsterdam International Merit Scholarship,Merit-based tuition award for high-achieving international students.,3000,2026-10-15
+University of Amsterdam,Netherlands,Computer Science,University of Amsterdam Computer Science Excellence Award,Need-and-merit award for admitted Computer Science students.,4500,2026-10-31
+Delft University of Technology,Netherlands,,Delft University of Technology International Merit Scholarship,Merit-based tuition award for high-achieving international students.,3000,2026-11-20
+Delft University of Technology,Netherlands,Electrical Engineering,Delft University of Technology Electrical Engineering Excellence Award,Need-and-merit award for admitted Electrical Engineering students.,4300,2026-12-15
+Utrecht University,Netherlands,,Utrecht University International Merit Scholarship,Merit-based tuition award for high-achieving international students.,3000,2026-09-28
+Utrecht University,Netherlands,Economics,Utrecht University Economics Excellence Award,Need-and-merit award for admitted Economics students.,3800,2027-01-31
+Leiden University,Netherlands,,Leiden University International Merit Scholarship,Merit-based tuition award for high-achieving international students.,3000,2027-03-15
+Leiden University,Netherlands,Biotechnology,Leiden University Biotechnology Excellence Award,Need-and-merit award for admitted Biotechnology students.,4500,2027-05-01
+Erasmus University Rotterdam,Netherlands,,Erasmus University Rotterdam International Merit Scholarship,Merit-based tuition award for high-achieving international students.,3000,2026-08-20
+Erasmus University Rotterdam,Netherlands,Architecture,Erasmus University Rotterdam Architecture Excellence Award,Need-and-merit award for admitted Architecture students.,4300,
+Wageningen University,Netherlands,,Wageningen University International Merit Scholarship,Merit-based tuition award for high-achieving international students.,3000,2026-10-15
+Wageningen University,Netherlands,Public Health,Wageningen University Public Health Excellence Award,Need-and-merit award for admitted Public Health students.,4000,2026-10-31
+ETH Zurich,Switzerland,,ETH Zurich International Merit Scholarship,Merit-based tuition award for high-achieving international students.,400,2026-11-20
+ETH Zurich,Switzerland,Computer Science,ETH Zurich Computer Science Excellence Award,Need-and-merit award for admitted Computer Science students.,600,2026-12-15
+EPFL,Switzerland,,EPFL International Merit Scholarship,Merit-based tuition award for high-achieving international students.,400,2026-08-20
+EPFL,Switzerland,Electrical Engineering,EPFL Electrical Engineering Excellence Award,Need-and-merit award for admitted Electrical Engineering students.,600,2027-01-31
+University of Zurich,Switzerland,,University of Zurich International Merit Scholarship,Merit-based tuition award for high-achieving international students.,400,2027-03-15
+University of Zurich,Switzerland,Economics,University of Zurich Economics Excellence Award,Need-and-merit award for admitted Economics students.,500,2027-05-01
+University of Geneva,Switzerland,,University of Geneva International Merit Scholarship,Merit-based tuition award for high-achieving international students.,400,2026-09-28
+University of Geneva,Switzerland,Biotechnology,University of Geneva Biotechnology Excellence Award,Need-and-merit award for admitted Biotechnology students.,600,
+University of Basel,Switzerland,,University of Basel International Merit Scholarship,Merit-based tuition award for high-achieving international students.,400,2026-10-15
+University of Basel,Switzerland,Architecture,University of Basel Architecture Excellence Award,Need-and-merit award for admitted Architecture students.,600,2026-10-31
+University of Bern,Switzerland,,University of Bern International Merit Scholarship,Merit-based tuition award for high-achieving international students.,400,2026-11-20
+University of Bern,Switzerland,Public Health,University of Bern Public Health Excellence Award,Need-and-merit award for admitted Public Health students.,500,2026-12-15
+Karolinska Institute,Sweden,,Karolinska Institute International Merit Scholarship,Merit-based tuition award for high-achieving international students.,3200,2026-09-28
+Karolinska Institute,Sweden,Computer Science,Karolinska Institute Computer Science Excellence Award,Need-and-merit award for admitted Computer Science students.,4800,2027-01-31
+KTH Royal Institute of Technology,Sweden,,KTH Royal Institute of Technology International Merit Scholarship,Merit-based tuition award for high-achieving international students.,3200,2027-03-15
+KTH Royal Institute of Technology,Sweden,Electrical Engineering,KTH Royal Institute of Technology Electrical Engineering Excellence Award,Need-and-merit award for admitted Electrical Engineering students.,4600,2027-05-01
+Lund University,Sweden,,Lund University International Merit Scholarship,Merit-based tuition award for high-achieving international students.,3200,2026-08-20
+Lund University,Sweden,Economics,Lund University Economics Excellence Award,Need-and-merit award for admitted Economics students.,4100,
+Uppsala University,Sweden,,Uppsala University International Merit Scholarship,Merit-based tuition award for high-achieving international students.,3200,2026-10-15
+Uppsala University,Sweden,Biotechnology,Uppsala University Biotechnology Excellence Award,Need-and-merit award for admitted Biotechnology students.,4800,2026-10-31
+Stockholm University,Sweden,,Stockholm University International Merit Scholarship,Merit-based tuition award for high-achieving international students.,3200,2026-11-20
+Stockholm University,Sweden,Architecture,Stockholm University Architecture Excellence Award,Need-and-merit award for admitted Architecture students.,4600,2026-12-15
+Chalmers University of Technology,Sweden,,Chalmers University of Technology International Merit Scholarship,Merit-based tuition award for high-achieving international students.,3200,2026-08-20
+Chalmers University of Technology,Sweden,Public Health,Chalmers University of Technology Public Health Excellence Award,Need-and-merit award for admitted Public Health students.,4300,2027-01-31
+Trinity College Dublin,Ireland,,Trinity College Dublin International Merit Scholarship,Merit-based tuition award for high-achieving international students.,3600,2027-03-15
+Trinity College Dublin,Ireland,Computer Science,Trinity College Dublin Computer Science Excellence Award,Need-and-merit award for admitted Computer Science students.,5400,2027-05-01
+University College Dublin,Ireland,,University College Dublin International Merit Scholarship,Merit-based tuition award for high-achieving international students.,3600,2026-09-28
+University College Dublin,Ireland,Electrical Engineering,University College Dublin Electrical Engineering Excellence Award,Need-and-merit award for admitted Electrical Engineering students.,5100,
+University of Galway,Ireland,,University of Galway International Merit Scholarship,Merit-based tuition award for high-achieving international students.,3600,2026-10-15
+University of Galway,Ireland,Economics,University of Galway Economics Excellence Award,Need-and-merit award for admitted Economics students.,4600,2026-10-31
+University College Cork,Ireland,,University College Cork International Merit Scholarship,Merit-based tuition award for high-achieving international students.,3600,2026-11-20
+University College Cork,Ireland,Biotechnology,University College Cork Biotechnology Excellence Award,Need-and-merit award for admitted Biotechnology students.,5400,2026-12-15
+Dublin City University,Ireland,,Dublin City University International Merit Scholarship,Merit-based tuition award for high-achieving international students.,3600,2026-09-28
+Dublin City University,Ireland,Architecture,Dublin City University Architecture Excellence Award,Need-and-merit award for admitted Architecture students.,5100,2027-01-31
+Maynooth University,Ireland,,Maynooth University International Merit Scholarship,Merit-based tuition award for high-achieving international students.,3600,2027-03-15
+Maynooth University,Ireland,Public Health,Maynooth University Public Health Excellence Award,Need-and-merit award for admitted Public Health students.,4900,2027-05-01
+University of Auckland,New Zealand,,University of Auckland International Merit Scholarship,Merit-based tuition award for high-achieving international students.,5200,2026-08-20
+University of Auckland,New Zealand,Computer Science,University of Auckland Computer Science Excellence Award,Need-and-merit award for admitted Computer Science students.,7800,
+University of Otago,New Zealand,,University of Otago International Merit Scholarship,Merit-based tuition award for high-achieving international students.,5200,2026-10-15
+University of Otago,New Zealand,Electrical Engineering,University of Otago Electrical Engineering Excellence Award,Need-and-merit award for admitted Electrical Engineering students.,7400,2026-10-31
+Victoria University of Wellington,New Zealand,,Victoria University of Wellington International Merit Scholarship,Merit-based tuition award for high-achieving international students.,5200,2026-11-20
+Victoria University of Wellington,New Zealand,Economics,Victoria University of Wellington Economics Excellence Award,Need-and-merit award for admitted Economics students.,6600,2026-12-15
+University of Canterbury,New Zealand,,University of Canterbury International Merit Scholarship,Merit-based tuition award for high-achieving international students.,5200,2026-08-20
+University of Canterbury,New Zealand,Biotechnology,University of Canterbury Biotechnology Excellence Award,Need-and-merit award for admitted Biotechnology students.,7800,2027-01-31
+Massey University,New Zealand,,Massey University International Merit Scholarship,Merit-based tuition award for high-achieving international students.,5200,2027-03-15
+Massey University,New Zealand,Architecture,Massey University Architecture Excellence Award,Need-and-merit award for admitted Architecture students.,7400,2027-05-01
+University of Waikato,New Zealand,,University of Waikato International Merit Scholarship,Merit-based tuition award for high-achieving international students.,5200,2026-09-28
+University of Waikato,New Zealand,Public Health,University of Waikato Public Health Excellence Award,Need-and-merit award for admitted Public Health students.,7000,
+National University of Singapore,Singapore,,National University of Singapore International Merit Scholarship,Merit-based tuition award for high-achieving international students.,4800,2026-10-15
+National University of Singapore,Singapore,Computer Science,National University of Singapore Computer Science Excellence Award,Need-and-merit award for admitted Computer Science students.,7200,2026-10-31
+Nanyang Technological University,Singapore,,Nanyang Technological University International Merit Scholarship,Merit-based tuition award for high-achieving international students.,4800,2026-11-20
+Nanyang Technological University,Singapore,Electrical Engineering,Nanyang Technological University Electrical Engineering Excellence Award,Need-and-merit award for admitted Electrical Engineering students.,6800,2026-12-15
+Singapore Management University,Singapore,,Singapore Management University International Merit Scholarship,Merit-based tuition award for high-achieving international students.,4800,2026-09-28
+Singapore Management University,Singapore,Economics,Singapore Management University Economics Excellence Award,Need-and-merit award for admitted Economics students.,6100,2027-01-31
+Singapore University of Technology and Design,Singapore,,Singapore University of Technology and Design International Merit Scholarship,Merit-based tuition award for high-achieving international students.,4800,2027-03-15
+Singapore University of Technology and Design,Singapore,Biotechnology,Singapore University of Technology and Design Biotechnology Excellence Award,Need-and-merit award for admitted Biotechnology students.,7200,2027-05-01
+Singapore Institute of Technology,Singapore,,Singapore Institute of Technology International Merit Scholarship,Merit-based tuition award for high-achieving international students.,4800,2026-08-20
+Singapore Institute of Technology,Singapore,Architecture,Singapore Institute of Technology Architecture Excellence Award,Need-and-merit award for admitted Architecture students.,6800,
+Singapore Institute of Management,Singapore,,Singapore Institute of Management International Merit Scholarship,Merit-based tuition award for high-achieving international students.,4800,2026-10-15
+Singapore Institute of Management,Singapore,Public Health,Singapore Institute of Management Public Health Excellence Award,Need-and-merit award for admitted Public Health students.,6500,2026-10-31
+University of Tokyo,Japan,,University of Tokyo International Merit Scholarship,Merit-based tuition award for high-achieving international students.,1200,2026-11-20
+University of Tokyo,Japan,Computer Science,University of Tokyo Computer Science Excellence Award,Need-and-merit award for admitted Computer Science students.,1800,2026-12-15
+Kyoto University,Japan,,Kyoto University International Merit Scholarship,Merit-based tuition award for high-achieving international students.,1200,2026-08-20
+Kyoto University,Japan,Electrical Engineering,Kyoto University Electrical Engineering Excellence Award,Need-and-merit award for admitted Electrical Engineering students.,1700,2027-01-31
+Osaka University,Japan,,Osaka University International Merit Scholarship,Merit-based tuition award for high-achieving international students.,1200,2027-03-15
+Osaka University,Japan,Economics,Osaka University Economics Excellence Award,Need-and-merit award for admitted Economics students.,1500,2027-05-01
+Tohoku University,Japan,,Tohoku University International Merit Scholarship,Merit-based tuition award for high-achieving international students.,1200,2026-09-28
+Tohoku University,Japan,Biotechnology,Tohoku University Biotechnology Excellence Award,Need-and-merit award for admitted Biotechnology students.,1800,
+Tokyo Institute of Technology,Japan,,Tokyo Institute of Technology International Merit Scholarship,Merit-based tuition award for high-achieving international students.,1200,2026-10-15
+Tokyo Institute of Technology,Japan,Architecture,Tokyo Institute of Technology Architecture Excellence Award,Need-and-merit award for admitted Architecture students.,1700,2026-10-31
+Nagoya University,Japan,,Nagoya University International Merit Scholarship,Merit-based tuition award for high-achieving international students.,1200,2026-11-20
+Nagoya University,Japan,Public Health,Nagoya University Public Health Excellence Award,Need-and-merit award for admitted Public Health students.,1600,2026-12-15
+Seoul National University,South Korea,,Seoul National University International Merit Scholarship,Merit-based tuition award for high-achieving international students.,1600,2026-09-28
+Seoul National University,South Korea,Computer Science,Seoul National University Computer Science Excellence Award,Need-and-merit award for admitted Computer Science students.,2400,2027-01-31
+KAIST,South Korea,,KAIST International Merit Scholarship,Merit-based tuition award for high-achieving international students.,1600,2027-03-15
+KAIST,South Korea,Electrical Engineering,KAIST Electrical Engineering Excellence Award,Need-and-merit award for admitted Electrical Engineering students.,2300,2027-05-01
+Korea University,South Korea,,Korea University International Merit Scholarship,Merit-based tuition award for high-achieving international students.,1600,2026-08-20
+Korea University,South Korea,Economics,Korea University Economics Excellence Award,Need-and-merit award for admitted Economics students.,2000,
+Yonsei University,South Korea,,Yonsei University International Merit Scholarship,Merit-based tuition award for high-achieving international students.,1600,2026-10-15
+Yonsei University,South Korea,Biotechnology,Yonsei University Biotechnology Excellence Award,Need-and-merit award for admitted Biotechnology students.,2400,2026-10-31
+POSTECH,South Korea,,POSTECH International Merit Scholarship,Merit-based tuition award for high-achieving international students.,1600,2026-11-20
+POSTECH,South Korea,Architecture,POSTECH Architecture Excellence Award,Need-and-merit award for admitted Architecture students.,2300,2026-12-15
+Sungkyunkwan University,South Korea,,Sungkyunkwan University International Merit Scholarship,Merit-based tuition award for high-achieving international students.,1600,2026-08-20
+Sungkyunkwan University,South Korea,Public Health,Sungkyunkwan University Public Health Excellence Award,Need-and-merit award for admitted Public Health students.,2200,2027-01-31
+Tsinghua University,China,,Tsinghua University International Merit Scholarship,Merit-based tuition award for high-achieving international students.,1000,2027-03-15
+Tsinghua University,China,Computer Science,Tsinghua University Computer Science Excellence Award,Need-and-merit award for admitted Computer Science students.,1500,2027-05-01
+Peking University,China,,Peking University International Merit Scholarship,Merit-based tuition award for high-achieving international students.,1000,2026-09-28
+Peking University,China,Electrical Engineering,Peking University Electrical Engineering Excellence Award,Need-and-merit award for admitted Electrical Engineering students.,1400,
+Fudan University,China,,Fudan University International Merit Scholarship,Merit-based tuition award for high-achieving international students.,1000,2026-10-15
+Fudan University,China,Economics,Fudan University Economics Excellence Award,Need-and-merit award for admitted Economics students.,1300,2026-10-31
+Shanghai Jiao Tong University,China,,Shanghai Jiao Tong University International Merit Scholarship,Merit-based tuition award for high-achieving international students.,1000,2026-11-20
+Shanghai Jiao Tong University,China,Biotechnology,Shanghai Jiao Tong University Biotechnology Excellence Award,Need-and-merit award for admitted Biotechnology students.,1500,2026-12-15
+Zhejiang University,China,,Zhejiang University International Merit Scholarship,Merit-based tuition award for high-achieving international students.,1000,2026-09-28
+Zhejiang University,China,Architecture,Zhejiang University Architecture Excellence Award,Need-and-merit award for admitted Architecture students.,1400,2027-01-31
+University of Science and Technology of China,China,,University of Science and Technology of China International Merit Scholarship,Merit-based tuition award for high-achieving international students.,1000,2027-03-15
+University of Science and Technology of China,China,Public Health,University of Science and Technology of China Public Health Excellence Award,Need-and-merit award for admitted Public Health students.,1400,2027-05-01
+University of Bologna,Italy,,University of Bologna International Merit Scholarship,Merit-based tuition award for high-achieving international students.,800,2026-08-20
+University of Bologna,Italy,Computer Science,University of Bologna Computer Science Excellence Award,Need-and-merit award for admitted Computer Science students.,1200,
+Sapienza University of Rome,Italy,,Sapienza University of Rome International Merit Scholarship,Merit-based tuition award for high-achieving international students.,800,2026-10-15
+Sapienza University of Rome,Italy,Electrical Engineering,Sapienza University of Rome Electrical Engineering Excellence Award,Need-and-merit award for admitted Electrical Engineering students.,1100,2026-10-31
+Politecnico di Milano,Italy,,Politecnico di Milano International Merit Scholarship,Merit-based tuition award for high-achieving international students.,800,2026-11-20
+Politecnico di Milano,Italy,Economics,Politecnico di Milano Economics Excellence Award,Need-and-merit award for admitted Economics students.,1000,2026-12-15
+University of Padua,Italy,,University of Padua International Merit Scholarship,Merit-based tuition award for high-achieving international students.,800,2026-08-20
+University of Padua,Italy,Biotechnology,University of Padua Biotechnology Excellence Award,Need-and-merit award for admitted Biotechnology students.,1200,2027-01-31
+University of Milan,Italy,,University of Milan International Merit Scholarship,Merit-based tuition award for high-achieving international students.,800,2027-03-15
+University of Milan,Italy,Architecture,University of Milan Architecture Excellence Award,Need-and-merit award for admitted Architecture students.,1100,2027-05-01
+University of Pisa,Italy,,University of Pisa International Merit Scholarship,Merit-based tuition award for high-achieving international students.,800,2026-09-28
+University of Pisa,Italy,Public Health,University of Pisa Public Health Excellence Award,Need-and-merit award for admitted Public Health students.,1100,
+University of Barcelona,Spain,,University of Barcelona International Merit Scholarship,Merit-based tuition award for high-achieving international students.,1600,2026-10-15
+University of Barcelona,Spain,Computer Science,University of Barcelona Computer Science Excellence Award,Need-and-merit award for admitted Computer Science students.,2400,2026-10-31
+Complutense University of Madrid,Spain,,Complutense University of Madrid International Merit Scholarship,Merit-based tuition award for high-achieving international students.,1600,2026-11-20
+Complutense University of Madrid,Spain,Electrical Engineering,Complutense University of Madrid Electrical Engineering Excellence Award,Need-and-merit award for admitted Electrical Engineering students.,2300,2026-12-15
+Autonomous University of Madrid,Spain,,Autonomous University of Madrid International Merit Scholarship,Merit-based tuition award for high-achieving international students.,1600,2026-09-28
+Autonomous University of Madrid,Spain,Economics,Autonomous University of Madrid Economics Excellence Award,Need-and-merit award for admitted Economics students.,2000,2027-01-31
+Pompeu Fabra University,Spain,,Pompeu Fabra University International Merit Scholarship,Merit-based tuition award for high-achieving international students.,1600,2027-03-15
+Pompeu Fabra University,Spain,Biotechnology,Pompeu Fabra University Biotechnology Excellence Award,Need-and-merit award for admitted Biotechnology students.,2400,2027-05-01
+University of Navarra,Spain,,University of Navarra International Merit Scholarship,Merit-based tuition award for high-achieving international students.,1600,2026-08-20
+University of Navarra,Spain,Architecture,University of Navarra Architecture Excellence Award,Need-and-merit award for admitted Architecture students.,2300,
+IE University,Spain,,IE University International Merit Scholarship,Merit-based tuition award for high-achieving international students.,1600,2026-10-15
+IE University,Spain,Public Health,IE University Public Health Excellence Award,Need-and-merit award for admitted Public Health students.,2200,2026-10-31
+University of Copenhagen,Denmark,,University of Copenhagen International Merit Scholarship,Merit-based tuition award for high-achieving international students.,2800,2026-11-20
+University of Copenhagen,Denmark,Computer Science,University of Copenhagen Computer Science Excellence Award,Need-and-merit award for admitted Computer Science students.,4200,2026-12-15
+Technical University of Denmark,Denmark,,Technical University of Denmark International Merit Scholarship,Merit-based tuition award for high-achieving international students.,2800,2026-08-20
+Technical University of Denmark,Denmark,Electrical Engineering,Technical University of Denmark Electrical Engineering Excellence Award,Need-and-merit award for admitted Electrical Engineering students.,4000,2027-01-31
+Aarhus University,Denmark,,Aarhus University International Merit Scholarship,Merit-based tuition award for high-achieving international students.,2800,2027-03-15
+Aarhus University,Denmark,Economics,Aarhus University Economics Excellence Award,Need-and-merit award for admitted Economics students.,3600,2027-05-01
+Aalborg University,Denmark,,Aalborg University International Merit Scholarship,Merit-based tuition award for high-achieving international students.,2800,2026-09-28
+Aalborg University,Denmark,Biotechnology,Aalborg University Biotechnology Excellence Award,Need-and-merit award for admitted Biotechnology students.,4200,
+Copenhagen Business School,Denmark,,Copenhagen Business School International Merit Scholarship,Merit-based tuition award for high-achieving international students.,2800,2026-10-15
+Copenhagen Business School,Denmark,Architecture,Copenhagen Business School Architecture Excellence Award,Need-and-merit award for admitted Architecture students.,4000,2026-10-31
+University of Southern Denmark,Denmark,,University of Southern Denmark International Merit Scholarship,Merit-based tuition award for high-achieving international students.,2800,2026-11-20
+University of Southern Denmark,Denmark,Public Health,University of Southern Denmark Public Health Excellence Award,Need-and-merit award for admitted Public Health students.,3800,2026-12-15
+University of Oslo,Norway,,University of Oslo International Merit Scholarship,Merit-based tuition award for high-achieving international students.,600,2026-09-28
+University of Oslo,Norway,Computer Science,University of Oslo Computer Science Excellence Award,Need-and-merit award for admitted Computer Science students.,900,2027-01-31
+Norwegian University of Science and Technology,Norway,,Norwegian University of Science and Technology International Merit Scholarship,Merit-based tuition award for high-achieving international students.,600,2027-03-15
+Norwegian University of Science and Technology,Norway,Electrical Engineering,Norwegian University of Science and Technology Electrical Engineering Excellence Award,Need-and-merit award for admitted Electrical Engineering students.,800,2027-05-01
+University of Bergen,Norway,,University of Bergen International Merit Scholarship,Merit-based tuition award for high-achieving international students.,600,2026-08-20
+University of Bergen,Norway,Economics,University of Bergen Economics Excellence Award,Need-and-merit award for admitted Economics students.,800,
+BI Norwegian Business School,Norway,,BI Norwegian Business School International Merit Scholarship,Merit-based tuition award for high-achieving international students.,600,2026-10-15
+BI Norwegian Business School,Norway,Biotechnology,BI Norwegian Business School Biotechnology Excellence Award,Need-and-merit award for admitted Biotechnology students.,900,2026-10-31
+UiT The Arctic University of Norway,Norway,,UiT The Arctic University of Norway International Merit Scholarship,Merit-based tuition award for high-achieving international students.,600,2026-11-20
+UiT The Arctic University of Norway,Norway,Architecture,UiT The Arctic University of Norway Architecture Excellence Award,Need-and-merit award for admitted Architecture students.,800,2026-12-15
+Norwegian School of Economics,Norway,,Norwegian School of Economics International Merit Scholarship,Merit-based tuition award for high-achieving international students.,600,2026-08-20
+Norwegian School of Economics,Norway,Public Health,Norwegian School of Economics Public Health Excellence Award,Need-and-merit award for admitted Public Health students.,800,2027-01-31
+University of Helsinki,Finland,,University of Helsinki International Merit Scholarship,Merit-based tuition award for high-achieving international students.,2600,2027-03-15
+University of Helsinki,Finland,Computer Science,University of Helsinki Computer Science Excellence Award,Need-and-merit award for admitted Computer Science students.,3900,2027-05-01
+Aalto University,Finland,,Aalto University International Merit Scholarship,Merit-based tuition award for high-achieving international students.,2600,2026-09-28
+Aalto University,Finland,Electrical Engineering,Aalto University Electrical Engineering Excellence Award,Need-and-merit award for admitted Electrical Engineering students.,3700,
+University of Turku,Finland,,University of Turku International Merit Scholarship,Merit-based tuition award for high-achieving international students.,2600,2026-10-15
+University of Turku,Finland,Economics,University of Turku Economics Excellence Award,Need-and-merit award for admitted Economics students.,3300,2026-10-31
+Tampere University,Finland,,Tampere University International Merit Scholarship,Merit-based tuition award for high-achieving international students.,2600,2026-11-20
+Tampere University,Finland,Biotechnology,Tampere University Biotechnology Excellence Award,Need-and-merit award for admitted Biotechnology students.,3900,2026-12-15
+University of Jyvaskyla,Finland,,University of Jyvaskyla International Merit Scholarship,Merit-based tuition award for high-achieving international students.,2600,2026-09-28
+University of Jyvaskyla,Finland,Architecture,University of Jyvaskyla Architecture Excellence Award,Need-and-merit award for admitted Architecture students.,3700,2027-01-31
+LUT University,Finland,,LUT University International Merit Scholarship,Merit-based tuition award for high-achieving international students.,2600,2027-03-15
+LUT University,Finland,Public Health,LUT University Public Health Excellence Award,Need-and-merit award for admitted Public Health students.,3500,2027-05-01

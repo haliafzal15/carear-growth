@@ -1,0 +1,121 @@
+name,country,state,description,international_ranking,min_budget,max_budget,domain,logo_url
+Massachusetts Institute of Technology,United States,Massachusetts,One of United States's leading universities for international students.,1,40000,70000,mit.edu,https://www.google.com/s2/favicons?domain=mit.edu&sz=128
+Stanford University,United States,California,One of United States's leading universities for international students.,3,40000,70000,stanford.edu,https://www.google.com/s2/favicons?domain=stanford.edu&sz=128
+Harvard University,United States,Massachusetts,One of United States's leading universities for international students.,4,40000,70000,harvard.edu,https://www.google.com/s2/favicons?domain=harvard.edu&sz=128
+California Institute of Technology,United States,California,One of United States's leading universities for international students.,15,40000,70000,caltech.edu,https://www.google.com/s2/favicons?domain=caltech.edu&sz=128
+"University of California, Berkeley",United States,California,One of United States's leading universities for international students.,12,40000,70000,berkeley.edu,https://www.google.com/s2/favicons?domain=berkeley.edu&sz=128
+Princeton University,United States,,One of United States's leading universities for international students.,22,40000,70000,princeton.edu,https://www.google.com/s2/favicons?domain=princeton.edu&sz=128
+University of Oxford,United Kingdom,England,One of United Kingdom's leading universities for international students.,3,22000,40000,ox.ac.uk,https://www.google.com/s2/favicons?domain=ox.ac.uk&sz=128
+University of Cambridge,United Kingdom,England,One of United Kingdom's leading universities for international students.,2,22000,40000,cam.ac.uk,https://www.google.com/s2/favicons?domain=cam.ac.uk&sz=128
+Imperial College London,United Kingdom,England,One of United Kingdom's leading universities for international students.,6,22000,40000,imperial.ac.uk,https://www.google.com/s2/favicons?domain=imperial.ac.uk&sz=128
+UCL,United Kingdom,England,One of United Kingdom's leading universities for international students.,9,22000,40000,ucl.ac.uk,https://www.google.com/s2/favicons?domain=ucl.ac.uk&sz=128
+University of Edinburgh,United Kingdom,Scotland,One of United Kingdom's leading universities for international students.,27,22000,40000,ed.ac.uk,https://www.google.com/s2/favicons?domain=ed.ac.uk&sz=128
+King's College London,United Kingdom,England,One of United Kingdom's leading universities for international students.,31,22000,40000,kcl.ac.uk,https://www.google.com/s2/favicons?domain=kcl.ac.uk&sz=128
+University of Toronto,Canada,Ontario,One of Canada's leading universities for international students.,21,20000,36000,utoronto.ca,https://www.google.com/s2/favicons?domain=utoronto.ca&sz=128
+McGill University,Canada,Quebec,One of Canada's leading universities for international students.,30,20000,36000,mcgill.ca,https://www.google.com/s2/favicons?domain=mcgill.ca&sz=128
+University of British Columbia,Canada,British Columbia,One of Canada's leading universities for international students.,34,20000,36000,ubc.ca,https://www.google.com/s2/favicons?domain=ubc.ca&sz=128
+University of Alberta,Canada,Alberta,One of Canada's leading universities for international students.,111,20000,36000,ualberta.ca,https://www.google.com/s2/favicons?domain=ualberta.ca&sz=128
+University of Waterloo,Canada,Ontario,One of Canada's leading universities for international students.,112,20000,36000,uwaterloo.ca,https://www.google.com/s2/favicons?domain=uwaterloo.ca&sz=128
+McMaster University,Canada,Ontario,One of Canada's leading universities for international students.,140,20000,36000,mcmaster.ca,https://www.google.com/s2/favicons?domain=mcmaster.ca&sz=128
+University of Melbourne,Australia,Victoria,One of Australia's leading universities for international students.,14,26000,42000,unimelb.edu.au,https://www.google.com/s2/favicons?domain=unimelb.edu.au&sz=128
+University of Sydney,Australia,New South Wales,One of Australia's leading universities for international students.,19,26000,42000,sydney.edu.au,https://www.google.com/s2/favicons?domain=sydney.edu.au&sz=128
+Australian National University,Australia,ACT,One of Australia's leading universities for international students.,30,26000,42000,anu.edu.au,https://www.google.com/s2/favicons?domain=anu.edu.au&sz=128
+University of Queensland,Australia,Queensland,One of Australia's leading universities for international students.,43,26000,42000,uq.edu.au,https://www.google.com/s2/favicons?domain=uq.edu.au&sz=128
+UNSW Sydney,Australia,New South Wales,One of Australia's leading universities for international students.,19,26000,42000,unsw.edu.au,https://www.google.com/s2/favicons?domain=unsw.edu.au&sz=128
+Monash University,Australia,Victoria,One of Australia's leading universities for international students.,37,26000,42000,monash.edu,https://www.google.com/s2/favicons?domain=monash.edu&sz=128
+Technical University of Munich,Germany,Bavaria,One of Germany's leading universities for international students.,28,1500,8000,tum.de,https://www.google.com/s2/favicons?domain=tum.de&sz=128
+Ludwig Maximilian University of Munich,Germany,Bavaria,One of Germany's leading universities for international students.,59,1500,8000,lmu.de,https://www.google.com/s2/favicons?domain=lmu.de&sz=128
+Heidelberg University,Germany,Baden-Wurttemberg,One of Germany's leading universities for international students.,87,1500,8000,uni-heidelberg.de,https://www.google.com/s2/favicons?domain=uni-heidelberg.de&sz=128
+Humboldt University of Berlin,Germany,Berlin,One of Germany's leading universities for international students.,130,1500,8000,hu-berlin.de,https://www.google.com/s2/favicons?domain=hu-berlin.de&sz=128
+RWTH Aachen University,Germany,North Rhine-Westphalia,One of Germany's leading universities for international students.,106,1500,8000,rwth-aachen.de,https://www.google.com/s2/favicons?domain=rwth-aachen.de&sz=128
+Free University of Berlin,Germany,Berlin,One of Germany's leading universities for international students.,130,1500,8000,fu-berlin.de,https://www.google.com/s2/favicons?domain=fu-berlin.de&sz=128
+Sorbonne University,France,,One of France's leading universities for international students.,55,3000,25000,sorbonne-universite.fr,https://www.google.com/s2/favicons?domain=sorbonne-universite.fr&sz=128
+PSL University,France,,One of France's leading universities for international students.,24,3000,25000,psl.eu,https://www.google.com/s2/favicons?domain=psl.eu&sz=128
+Sciences Po,France,,One of France's leading universities for international students.,,3000,25000,sciencespo.fr,https://www.google.com/s2/favicons?domain=sciencespo.fr&sz=128
+Ecole Polytechnique,France,,One of France's leading universities for international students.,46,3000,25000,polytechnique.edu,https://www.google.com/s2/favicons?domain=polytechnique.edu&sz=128
+HEC Paris,France,,One of France's leading universities for international students.,,3000,25000,hec.edu,https://www.google.com/s2/favicons?domain=hec.edu&sz=128
+Universite Paris-Saclay,France,,One of France's leading universities for international students.,71,3000,25000,universite-paris-saclay.fr,https://www.google.com/s2/favicons?domain=universite-paris-saclay.fr&sz=128
+University of Amsterdam,Netherlands,,One of Netherlands's leading universities for international students.,55,12000,22000,uva.nl,https://www.google.com/s2/favicons?domain=uva.nl&sz=128
+Delft University of Technology,Netherlands,,One of Netherlands's leading universities for international students.,47,12000,22000,tudelft.nl,https://www.google.com/s2/favicons?domain=tudelft.nl&sz=128
+Utrecht University,Netherlands,,One of Netherlands's leading universities for international students.,79,12000,22000,uu.nl,https://www.google.com/s2/favicons?domain=uu.nl&sz=128
+Leiden University,Netherlands,,One of Netherlands's leading universities for international students.,84,12000,22000,universiteitleiden.nl,https://www.google.com/s2/favicons?domain=universiteitleiden.nl&sz=128
+Erasmus University Rotterdam,Netherlands,,One of Netherlands's leading universities for international students.,168,12000,22000,eur.nl,https://www.google.com/s2/favicons?domain=eur.nl&sz=128
+Wageningen University,Netherlands,,One of Netherlands's leading universities for international students.,94,12000,22000,wur.nl,https://www.google.com/s2/favicons?domain=wur.nl&sz=128
+ETH Zurich,Switzerland,,One of Switzerland's leading universities for international students.,7,1500,5000,ethz.ch,https://www.google.com/s2/favicons?domain=ethz.ch&sz=128
+EPFL,Switzerland,,One of Switzerland's leading universities for international students.,22,1500,5000,epfl.ch,https://www.google.com/s2/favicons?domain=epfl.ch&sz=128
+University of Zurich,Switzerland,,One of Switzerland's leading universities for international students.,78,1500,5000,uzh.ch,https://www.google.com/s2/favicons?domain=uzh.ch&sz=128
+University of Geneva,Switzerland,,One of Switzerland's leading universities for international students.,108,1500,5000,unige.ch,https://www.google.com/s2/favicons?domain=unige.ch&sz=128
+University of Basel,Switzerland,,One of Switzerland's leading universities for international students.,120,1500,5000,unibas.ch,https://www.google.com/s2/favicons?domain=unibas.ch&sz=128
+University of Bern,Switzerland,,One of Switzerland's leading universities for international students.,130,1500,5000,unibe.ch,https://www.google.com/s2/favicons?domain=unibe.ch&sz=128
+Karolinska Institute,Sweden,,One of Sweden's leading universities for international students.,46,12000,24000,ki.se,https://www.google.com/s2/favicons?domain=ki.se&sz=128
+KTH Royal Institute of Technology,Sweden,,One of Sweden's leading universities for international students.,87,12000,24000,kth.se,https://www.google.com/s2/favicons?domain=kth.se&sz=128
+Lund University,Sweden,,One of Sweden's leading universities for international students.,85,12000,24000,lu.se,https://www.google.com/s2/favicons?domain=lu.se&sz=128
+Uppsala University,Sweden,,One of Sweden's leading universities for international students.,122,12000,24000,uu.se,https://www.google.com/s2/favicons?domain=uu.se&sz=128
+Stockholm University,Sweden,,One of Sweden's leading universities for international students.,132,12000,24000,su.se,https://www.google.com/s2/favicons?domain=su.se&sz=128
+Chalmers University of Technology,Sweden,,One of Sweden's leading universities for international students.,137,12000,24000,chalmers.se,https://www.google.com/s2/favicons?domain=chalmers.se&sz=128
+Trinity College Dublin,Ireland,,One of Ireland's leading universities for international students.,81,15000,26000,tcd.ie,https://www.google.com/s2/favicons?domain=tcd.ie&sz=128
+University College Dublin,Ireland,,One of Ireland's leading universities for international students.,126,15000,26000,ucd.ie,https://www.google.com/s2/favicons?domain=ucd.ie&sz=128
+University of Galway,Ireland,,One of Ireland's leading universities for international students.,,15000,26000,universityofgalway.ie,https://www.google.com/s2/favicons?domain=universityofgalway.ie&sz=128
+University College Cork,Ireland,,One of Ireland's leading universities for international students.,,15000,26000,ucc.ie,https://www.google.com/s2/favicons?domain=ucc.ie&sz=128
+Dublin City University,Ireland,,One of Ireland's leading universities for international students.,,15000,26000,dcu.ie,https://www.google.com/s2/favicons?domain=dcu.ie&sz=128
+Maynooth University,Ireland,,One of Ireland's leading universities for international students.,,15000,26000,maynoothuniversity.ie,https://www.google.com/s2/favicons?domain=maynoothuniversity.ie&sz=128
+University of Auckland,New Zealand,,One of New Zealand's leading universities for international students.,68,22000,34000,auckland.ac.nz,https://www.google.com/s2/favicons?domain=auckland.ac.nz&sz=128
+University of Otago,New Zealand,,One of New Zealand's leading universities for international students.,,22000,34000,otago.ac.nz,https://www.google.com/s2/favicons?domain=otago.ac.nz&sz=128
+Victoria University of Wellington,New Zealand,,One of New Zealand's leading universities for international students.,,22000,34000,wgtn.ac.nz,https://www.google.com/s2/favicons?domain=wgtn.ac.nz&sz=128
+University of Canterbury,New Zealand,,One of New Zealand's leading universities for international students.,,22000,34000,canterbury.ac.nz,https://www.google.com/s2/favicons?domain=canterbury.ac.nz&sz=128
+Massey University,New Zealand,,One of New Zealand's leading universities for international students.,,22000,34000,massey.ac.nz,https://www.google.com/s2/favicons?domain=massey.ac.nz&sz=128
+University of Waikato,New Zealand,,One of New Zealand's leading universities for international students.,,22000,34000,waikato.ac.nz,https://www.google.com/s2/favicons?domain=waikato.ac.nz&sz=128
+National University of Singapore,Singapore,,One of Singapore's leading universities for international students.,8,18000,34000,nus.edu.sg,https://www.google.com/s2/favicons?domain=nus.edu.sg&sz=128
+Nanyang Technological University,Singapore,,One of Singapore's leading universities for international students.,15,18000,34000,ntu.edu.sg,https://www.google.com/s2/favicons?domain=ntu.edu.sg&sz=128
+Singapore Management University,Singapore,,One of Singapore's leading universities for international students.,,18000,34000,smu.edu.sg,https://www.google.com/s2/favicons?domain=smu.edu.sg&sz=128
+Singapore University of Technology and Design,Singapore,,One of Singapore's leading universities for international students.,,18000,34000,sutd.edu.sg,https://www.google.com/s2/favicons?domain=sutd.edu.sg&sz=128
+Singapore Institute of Technology,Singapore,,One of Singapore's leading universities for international students.,,18000,34000,singaporetech.edu.sg,https://www.google.com/s2/favicons?domain=singaporetech.edu.sg&sz=128
+Singapore Institute of Management,Singapore,,One of Singapore's leading universities for international students.,,18000,34000,sim.edu.sg,https://www.google.com/s2/favicons?domain=sim.edu.sg&sz=128
+University of Tokyo,Japan,,One of Japan's leading universities for international students.,32,5000,12000,u-tokyo.ac.jp,https://www.google.com/s2/favicons?domain=u-tokyo.ac.jp&sz=128
+Kyoto University,Japan,,One of Japan's leading universities for international students.,41,5000,12000,kyoto-u.ac.jp,https://www.google.com/s2/favicons?domain=kyoto-u.ac.jp&sz=128
+Osaka University,Japan,,One of Japan's leading universities for international students.,68,5000,12000,osaka-u.ac.jp,https://www.google.com/s2/favicons?domain=osaka-u.ac.jp&sz=128
+Tohoku University,Japan,,One of Japan's leading universities for international students.,79,5000,12000,tohoku.ac.jp,https://www.google.com/s2/favicons?domain=tohoku.ac.jp&sz=128
+Tokyo Institute of Technology,Japan,,One of Japan's leading universities for international students.,91,5000,12000,titech.ac.jp,https://www.google.com/s2/favicons?domain=titech.ac.jp&sz=128
+Nagoya University,Japan,,One of Japan's leading universities for international students.,114,5000,12000,nagoya-u.ac.jp,https://www.google.com/s2/favicons?domain=nagoya-u.ac.jp&sz=128
+Seoul National University,South Korea,,One of South Korea's leading universities for international students.,31,6000,15000,snu.ac.kr,https://www.google.com/s2/favicons?domain=snu.ac.kr&sz=128
+KAIST,South Korea,,One of South Korea's leading universities for international students.,56,6000,15000,kaist.ac.kr,https://www.google.com/s2/favicons?domain=kaist.ac.kr&sz=128
+Korea University,South Korea,,One of South Korea's leading universities for international students.,74,6000,15000,korea.ac.kr,https://www.google.com/s2/favicons?domain=korea.ac.kr&sz=128
+Yonsei University,South Korea,,One of South Korea's leading universities for international students.,76,6000,15000,yonsei.ac.kr,https://www.google.com/s2/favicons?domain=yonsei.ac.kr&sz=128
+POSTECH,South Korea,,One of South Korea's leading universities for international students.,,6000,15000,postech.ac.kr,https://www.google.com/s2/favicons?domain=postech.ac.kr&sz=128
+Sungkyunkwan University,South Korea,,One of South Korea's leading universities for international students.,97,6000,15000,skku.edu,https://www.google.com/s2/favicons?domain=skku.edu&sz=128
+Tsinghua University,China,,One of China's leading universities for international students.,20,4000,10000,tsinghua.edu.cn,https://www.google.com/s2/favicons?domain=tsinghua.edu.cn&sz=128
+Peking University,China,,One of China's leading universities for international students.,17,4000,10000,pku.edu.cn,https://www.google.com/s2/favicons?domain=pku.edu.cn&sz=128
+Fudan University,China,,One of China's leading universities for international students.,39,4000,10000,fudan.edu.cn,https://www.google.com/s2/favicons?domain=fudan.edu.cn&sz=128
+Shanghai Jiao Tong University,China,,One of China's leading universities for international students.,47,4000,10000,sjtu.edu.cn,https://www.google.com/s2/favicons?domain=sjtu.edu.cn&sz=128
+Zhejiang University,China,,One of China's leading universities for international students.,44,4000,10000,zju.edu.cn,https://www.google.com/s2/favicons?domain=zju.edu.cn&sz=128
+University of Science and Technology of China,China,,One of China's leading universities for international students.,71,4000,10000,ustc.edu.cn,https://www.google.com/s2/favicons?domain=ustc.edu.cn&sz=128
+University of Bologna,Italy,,One of Italy's leading universities for international students.,133,2000,10000,unibo.it,https://www.google.com/s2/favicons?domain=unibo.it&sz=128
+Sapienza University of Rome,Italy,,One of Italy's leading universities for international students.,141,2000,10000,uniroma1.it,https://www.google.com/s2/favicons?domain=uniroma1.it&sz=128
+Politecnico di Milano,Italy,,One of Italy's leading universities for international students.,111,2000,10000,polimi.it,https://www.google.com/s2/favicons?domain=polimi.it&sz=128
+University of Padua,Italy,,One of Italy's leading universities for international students.,,2000,10000,unipd.it,https://www.google.com/s2/favicons?domain=unipd.it&sz=128
+University of Milan,Italy,,One of Italy's leading universities for international students.,,2000,10000,unimi.it,https://www.google.com/s2/favicons?domain=unimi.it&sz=128
+University of Pisa,Italy,,One of Italy's leading universities for international students.,,2000,10000,unipi.it,https://www.google.com/s2/favicons?domain=unipi.it&sz=128
+University of Barcelona,Spain,,One of Spain's leading universities for international students.,168,3000,30000,ub.edu,https://www.google.com/s2/favicons?domain=ub.edu&sz=128
+Complutense University of Madrid,Spain,,One of Spain's leading universities for international students.,,3000,30000,ucm.es,https://www.google.com/s2/favicons?domain=ucm.es&sz=128
+Autonomous University of Madrid,Spain,,One of Spain's leading universities for international students.,,3000,30000,uam.es,https://www.google.com/s2/favicons?domain=uam.es&sz=128
+Pompeu Fabra University,Spain,,One of Spain's leading universities for international students.,,3000,30000,upf.edu,https://www.google.com/s2/favicons?domain=upf.edu&sz=128
+University of Navarra,Spain,,One of Spain's leading universities for international students.,,3000,30000,unav.edu,https://www.google.com/s2/favicons?domain=unav.edu&sz=128
+IE University,Spain,,One of Spain's leading universities for international students.,,3000,30000,ie.edu,https://www.google.com/s2/favicons?domain=ie.edu&sz=128
+University of Copenhagen,Denmark,,One of Denmark's leading universities for international students.,96,12000,18000,ku.dk,https://www.google.com/s2/favicons?domain=ku.dk&sz=128
+Technical University of Denmark,Denmark,,One of Denmark's leading universities for international students.,76,12000,18000,dtu.dk,https://www.google.com/s2/favicons?domain=dtu.dk&sz=128
+Aarhus University,Denmark,,One of Denmark's leading universities for international students.,116,12000,18000,au.dk,https://www.google.com/s2/favicons?domain=au.dk&sz=128
+Aalborg University,Denmark,,One of Denmark's leading universities for international students.,,12000,18000,aau.dk,https://www.google.com/s2/favicons?domain=aau.dk&sz=128
+Copenhagen Business School,Denmark,,One of Denmark's leading universities for international students.,,12000,18000,cbs.dk,https://www.google.com/s2/favicons?domain=cbs.dk&sz=128
+University of Southern Denmark,Denmark,,One of Denmark's leading universities for international students.,,12000,18000,sdu.dk,https://www.google.com/s2/favicons?domain=sdu.dk&sz=128
+University of Oslo,Norway,,One of Norway's leading universities for international students.,117,0,8000,uio.no,https://www.google.com/s2/favicons?domain=uio.no&sz=128
+Norwegian University of Science and Technology,Norway,,One of Norway's leading universities for international students.,,0,8000,ntnu.no,https://www.google.com/s2/favicons?domain=ntnu.no&sz=128
+University of Bergen,Norway,,One of Norway's leading universities for international students.,,0,8000,uib.no,https://www.google.com/s2/favicons?domain=uib.no&sz=128
+BI Norwegian Business School,Norway,,One of Norway's leading universities for international students.,,0,8000,bi.no,https://www.google.com/s2/favicons?domain=bi.no&sz=128
+UiT The Arctic University of Norway,Norway,,One of Norway's leading universities for international students.,,0,8000,uit.no,https://www.google.com/s2/favicons?domain=uit.no&sz=128
+Norwegian School of Economics,Norway,,One of Norway's leading universities for international students.,,0,8000,nhh.no,https://www.google.com/s2/favicons?domain=nhh.no&sz=128
+University of Helsinki,Finland,,One of Finland's leading universities for international students.,114,12000,18000,helsinki.fi,https://www.google.com/s2/favicons?domain=helsinki.fi&sz=128
+Aalto University,Finland,,One of Finland's leading universities for international students.,,12000,18000,aalto.fi,https://www.google.com/s2/favicons?domain=aalto.fi&sz=128
+University of Turku,Finland,,One of Finland's leading universities for international students.,,12000,18000,utu.fi,https://www.google.com/s2/favicons?domain=utu.fi&sz=128
+Tampere University,Finland,,One of Finland's leading universities for international students.,,12000,18000,tuni.fi,https://www.google.com/s2/favicons?domain=tuni.fi&sz=128
+University of Jyvaskyla,Finland,,One of Finland's leading universities for international students.,,12000,18000,jyu.fi,https://www.google.com/s2/favicons?domain=jyu.fi&sz=128
+LUT University,Finland,,One of Finland's leading universities for international students.,,12000,18000,lut.fi,https://www.google.com/s2/favicons?domain=lut.fi&sz=128
