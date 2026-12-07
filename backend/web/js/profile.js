@@ -124,13 +124,34 @@
       }
     }
 
-    // 2. GPA validation: minimum 2.0 (no university awards degree below 2.0)
+    // 2. Meaningful text checks (reject random numbers/symbols)
+    const MEANINGFUL_TEXT = /^(?=.*[A-Za-z])[A-Za-z0-9][A-Za-z0-9 .,'&()/+#-]*$/;
+    const SEMESTER_RE = /^[A-Za-z0-9][A-Za-z0-9 .-]{0,29}$/;
+    if (!MEANINGFUL_TEXT.test(data.university)) {
+      markFieldError('university');
+      return 'Current university must be a valid university name (not random numbers or symbols).';
+    }
+    if (!MEANINGFUL_TEXT.test(data.degree)) {
+      markFieldError('degree');
+      return 'Degree program must be a valid program name (not random numbers or symbols).';
+    }
+    if (!SEMESTER_RE.test(data.semester)) {
+      markFieldError('semester');
+      return 'Please enter a valid semester (e.g. 6th or Fall 2026).';
+    }
+
+    // 3. GPA & scale validation: minimum 2.0 (no university awards degree below 2.0)
     const gpaVal = parseFloat(data.gpa);
     if (isNaN(gpaVal)) {
       markFieldError('gpa');
       return 'GPA must be a valid number.';
     }
-    const scaleVal = parseFloat(data.gpaScale) || 4.0;
+    const rawScale = data.gpaScale ? data.gpaScale.trim() : '4.0';
+    const scaleVal = Number(rawScale);
+    if (!rawScale || isNaN(scaleVal) || scaleVal < 2.0 || scaleVal > 100.0) {
+      markFieldError('gpaScale');
+      return 'GPA scale must be a valid number between 2.0 and 100.0.';
+    }
     if (gpaVal < 2.0) {
       markFieldError('gpa');
       return 'CGPA cannot be below 2.0. Universities do not award degrees below 2.0 CGPA.';
@@ -140,14 +161,14 @@
       return 'GPA (' + gpaVal + ') cannot exceed GPA scale (' + scaleVal + ').';
     }
 
-    // 3. Graduation year validation
+    // 4. Graduation year validation
     const gradYear = parseInt(data.graduationYear, 10);
     if (isNaN(gradYear) || gradYear < 1950 || gradYear > 2100) {
       markFieldError('graduationYear');
       return 'Please enter a valid 4-digit graduation year.';
     }
 
-    // 4. Country / nationality must contain alphabets only
+    // 5. Country / nationality must contain alphabets only
     const ALPHABETS_ONLY = /^[A-Za-z]+([ '-][A-Za-z]+)*$/;
     if (!ALPHABETS_ONLY.test(data.country)) {
       markFieldError('country');

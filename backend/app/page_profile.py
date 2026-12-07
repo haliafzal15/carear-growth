@@ -4,7 +4,7 @@ import json
 from decimal import Decimal
 
 from fastapi import Depends, Request
-from sqlalchemy import text
+from sqlalchemy import select, text
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from .db import get_db
@@ -72,10 +72,35 @@ async def profile_page(
     user: User = Depends(require_page_user),
     db: AsyncSession = Depends(get_db),
 ):
+    is_postgres = db.bind is not None and db.bind.dialect.name == "postgresql"
     by_kind: dict[str, list[dict]] = {}
-    for kind, raw in (await db.execute(_PAGE_SQL, {"uid": user.id})).all():
-        by_kind.setdefault(kind, []).append(_row_data(raw))
-    profile = by_kind.get("profile", [None])[0]
+    if is_postgres:
+        for kind, raw in (await db.execute(_PAGE_SQL, {"uid": user.id})).all():
+            by_kind.setdefault(kind, []).append(_row_data(raw))
+        profile = by_kind.get("profile", [None])[0]
+    else:
+        profile_obj = (
+            await db.execute(select(StudentProfile).where(StudentProfile.user_id == user.id))
+        ).scalar_one_or_none()
+        profile = profile_obj
+        if profile_obj is not None:
+            for section in SECTIONS:
+                rows = (
+                    await db.execute(
+                        select(section["model"]).where(section["model"].student_profile_id == profile_obj.id)
+                    )
+                ).scalars().all()
+                by_kind[section["key"]] = list(rows)
+            latest_obj = (
+                await db.execute(
+                    select(SkillTestAttempt)
+                    .where(SkillTestAttempt.student_profile_id == profile_obj.id)
+                    .order_by(SkillTestAttempt.created_at.desc())
+                    .limit(1)
+                )
+            ).scalar_one_or_none()
+            if latest_obj is not None:
+                by_kind["latest"] = [latest_obj]
 
     sections = []
     for section in SECTIONS:

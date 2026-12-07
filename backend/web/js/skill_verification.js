@@ -69,9 +69,17 @@
   addBtn.addEventListener('click', function () { openForm(null); });
   document.getElementById('skill-cancel-btn').addEventListener('click', closeForm);
 
+  const SKILL_NAME_RE = /^(?=.*[A-Za-z])[A-Za-z0-9][A-Za-z0-9 .,'&()/+#-]*$/;
+
   skillForm.addEventListener('submit', async function (e) {
     e.preventDefault();
-    const payload = { skill_name: nameInput.value.trim() || null, proficiency_level: levelInput.value };
+    const skillName = nameInput.value.trim();
+    if (!skillName || !SKILL_NAME_RE.test(skillName)) {
+      CareerCoachAPI.toast('Skill name must contain valid text (not random numbers or symbols).', true);
+      nameInput.focus();
+      return;
+    }
+    const payload = { skill_name: skillName, proficiency_level: levelInput.value };
     try {
       await CareerCoachAPI.apiRequest('/students/profile/skills' + (editingId ? '/' + editingId : ''), {
         method: editingId ? 'PATCH' : 'POST',
