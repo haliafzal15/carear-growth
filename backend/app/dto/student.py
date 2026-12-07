@@ -9,6 +9,17 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator, model_valida
 from ..models.student import ProficiencyLevel, JobType
 
 ALPHABETS_ONLY_PATTERN = re.compile(r"^[A-Za-z]+([ '-][A-Za-z]+)*$")
+MEANINGFUL_TEXT_PATTERN = re.compile(r"^(?=.*[A-Za-z])[A-Za-z0-9][A-Za-z0-9 .,'&()/+#-]*$")
+SEMESTER_PATTERN = re.compile(r"^[A-Za-z0-9][A-Za-z0-9 .-]{0,29}$")
+
+
+def _validate_meaningful_text(v: str, field_label: str, max_len: int = 120) -> str:
+    cleaned = " ".join(v.strip().split())
+    if not cleaned:
+        raise ValueError(f"{field_label} cannot be empty")
+    if len(cleaned) > max_len or not MEANINGFUL_TEXT_PATTERN.match(cleaned):
+        raise ValueError(f"{field_label} must contain valid text (not random numbers or symbols)")
+    return cleaned
 
 
 class ORMModel(BaseModel):
@@ -32,6 +43,23 @@ class StudentProfileBase(BaseModel):
     annual_budget_max: Optional[Decimal] = None
     preferred_countries: Optional[List[str]] = None
 
+    @field_validator("current_university", "degree_program", "preferred_field", "preferred_degree_level")
+    @classmethod
+    def validate_academic_text(cls, v: Optional[str], info) -> Optional[str]:
+        if v is None:
+            return v
+        return _validate_meaningful_text(v, info.field_name)
+
+    @field_validator("semester")
+    @classmethod
+    def validate_semester(cls, v: Optional[str]) -> Optional[str]:
+        if v is None:
+            return v
+        cleaned = " ".join(v.strip().split())
+        if not cleaned or not SEMESTER_PATTERN.match(cleaned):
+            raise ValueError("semester must be a valid semester label (e.g. 6th or Fall 2026)")
+        return cleaned
+
     @field_validator("country", "nationality")
     @classmethod
     def validate_alphabets_only(cls, v: Optional[str], info) -> Optional[str]:
@@ -45,6 +73,32 @@ class StudentProfileBase(BaseModel):
         if v is not None and v < Decimal("2.0"):
             raise ValueError("CGPA cannot be below 2.0 as universities do not award degrees below 2.0 CGPA.")
         return v
+
+    @field_validator("gpa_scale")
+    @classmethod
+    def validate_gpa_scale(cls, v: Optional[Decimal]) -> Optional[Decimal]:
+        if v is not None and (v < Decimal("2.0") or v > Decimal("100.0")):
+            raise ValueError("gpa_scale must be between 2.0 and 100.0")
+        return v
+
+    @field_validator("annual_budget_min", "annual_budget_max")
+    @classmethod
+    def validate_budget_non_negative(cls, v: Optional[Decimal], info) -> Optional[Decimal]:
+        if v is not None and v < Decimal("0"):
+            raise ValueError(f"{info.field_name} cannot be negative")
+        return v
+
+    @model_validator(mode="after")
+    def validate_gpa_and_budget_ranges(self):
+        if self.gpa is not None and self.gpa_scale is not None and self.gpa > self.gpa_scale:
+            raise ValueError("GPA cannot exceed GPA scale")
+        if (
+            self.annual_budget_min is not None
+            and self.annual_budget_max is not None
+            and self.annual_budget_min > self.annual_budget_max
+        ):
+            raise ValueError("annual_budget_min cannot exceed annual_budget_max")
+        return self
 
     @field_validator("graduation_year")
     @classmethod
@@ -69,6 +123,10 @@ class StudentProfileOut(ORMModel, StudentProfileBase):
     updated_at: datetime
 
 
+def _require_non_empty(v: str, field_label: str) -> str:
+    return _validate_meaningful_text(v, field_label)
+
+
 # --- Education history ---
 
 class EducationHistoryBase(BaseModel):
@@ -77,6 +135,17 @@ class EducationHistoryBase(BaseModel):
     field_of_study: str
     start_date: datetime
     end_date: Optional[datetime] = None
+
+    @field_validator("institution_name", "degree", "field_of_study")
+    @classmethod
+    def non_empty_text(cls, v: str, info) -> str:
+        return _require_non_empty(v, info.field_name)
+
+    @model_validator(mode="after")
+    def validate_dates(self):
+        if self.end_date is not None and self.end_date < self.start_date:
+            raise ValueError("end_date cannot be before start_date")
+        return self
 
 
 class EducationHistoryCreate(EducationHistoryBase):
@@ -102,8 +171,13 @@ class EducationHistoryOut(ORMModel, EducationHistoryBase):
 
 class ScholarshipHistoryBase(BaseModel):
     scholarship_name: str
-    amount: Decimal
+    amount: Decimal = Field(ge=Decimal("0"))
     awarded_date: datetime
+
+    @field_validator("scholarship_name")
+    @classmethod
+    def non_empty_name(cls, v: str) -> str:
+        return _require_non_empty(v, "scholarship_name")
 
 
 class ScholarshipHistoryCreate(ScholarshipHistoryBase):
@@ -131,6 +205,17 @@ class CertificationBase(BaseModel):
     issue_date: datetime
     expiration_date: Optional[datetime] = None
 
+    @field_validator("certification_name", "issuing_organization")
+    @classmethod
+    def non_empty_text(cls, v: str, info) -> str:
+        return _require_non_empty(v, info.field_name)
+
+    @model_validator(mode="after")
+    def validate_dates(self):
+        if self.expiration_date is not None and self.expiration_date < self.issue_date:
+            raise ValueError("expiration_date cannot be before issue_date")
+        return self
+
 
 class CertificationCreate(CertificationBase):
     pass
@@ -157,6 +242,11 @@ class AwardBase(BaseModel):
     awarding_organization: str
     award_date: datetime
 
+    @field_validator("award_name", "awarding_organization")
+    @classmethod
+    def non_empty_text(cls, v: str, info) -> str:
+        return _require_non_empty(v, info.field_name)
+
 
 class AwardCreate(AwardBase):
     pass
@@ -180,6 +270,11 @@ class AwardOut(ORMModel, AwardBase):
 class StudentSkillBase(BaseModel):
     skill_name: str
     proficiency_level: ProficiencyLevel
+
+    @field_validator("skill_name")
+    @classmethod
+    def non_empty_skill(cls, v: str) -> str:
+        return _validate_meaningful_text(v, "skill_name", max_len=80)
 
 
 class StudentSkillCreate(StudentSkillBase):
@@ -206,6 +301,17 @@ class WorkExperienceBase(BaseModel):
     job_type: JobType
     start_date: datetime
     end_date: Optional[datetime] = None
+
+    @field_validator("company_name", "position_title")
+    @classmethod
+    def non_empty_text(cls, v: str, info) -> str:
+        return _require_non_empty(v, info.field_name)
+
+    @model_validator(mode="after")
+    def validate_dates(self):
+        if self.end_date is not None and self.end_date < self.start_date:
+            raise ValueError("end_date cannot be before start_date")
+        return self
 
 
 class WorkExperienceCreate(WorkExperienceBase):

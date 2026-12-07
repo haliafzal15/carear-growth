@@ -62,7 +62,7 @@
               </div>
               <div>
                 <label for="gpaScale" class="block text-xs font-semibold text-brandGray uppercase tracking-wide">GPA scale</label>
-                <input type="text" id="gpaScale" name="gpaScale" value="{{ profile.gpa_scale if profile and profile.gpa_scale is not none else '4.0' }}" placeholder="4.0" class="field mt-1 w-full rounded-lg px-3.5 py-2.5 text-sm text-brandDark placeholder:text-slate-400 transition-all">
+                <input type="number" step="0.1" min="2.0" max="100.0" id="gpaScale" name="gpaScale" value="{{ profile.gpa_scale if profile and profile.gpa_scale is not none else '4.0' }}" placeholder="4.0" class="field mt-1 w-full rounded-lg px-3.5 py-2.5 text-sm text-brandDark placeholder:text-slate-400 transition-all">
               </div>
               <div>
                 <label for="graduationYear" class="block text-xs font-semibold text-brandGray uppercase tracking-wide">Graduation year <span class="text-rose-500 font-bold">*</span></label>

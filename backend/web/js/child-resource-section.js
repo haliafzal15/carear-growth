@@ -22,7 +22,9 @@ var ChildResourceSection = (function () {
       return '<select id="' + id + '" class="field mt-1 w-full rounded-lg px-3 py-2 text-sm text-brandDark">' + options + '</select>';
     }
     const inputValue = field.type === 'date' ? toDateInputValue(value) : (value == null ? '' : value);
-    return '<input type="' + field.type + '" id="' + id + '" value="' + escapeHtml(inputValue) + '" class="field mt-1 w-full rounded-lg px-3 py-2 text-sm text-brandDark">';
+    const reqAttr = field.optional ? '' : ' required';
+    const minAttr = field.type === 'number' ? ' min="0" step="any"' : '';
+    return '<input type="' + field.type + '" id="' + id + '" value="' + escapeHtml(inputValue) + '"' + reqAttr + minAttr + ' class="field mt-1 w-full rounded-lg px-3 py-2 text-sm text-brandDark">';
   }
 
   // config: { key, endpoint, title, fields, summary }
@@ -167,14 +169,43 @@ var ChildResourceSection = (function () {
       renderForm(null);
     });
 
+    const MEANINGFUL_TEXT = /^(?=.*[A-Za-z])[A-Za-z0-9][A-Za-z0-9 .,'&()/+#-]*$/;
+
     formEl.addEventListener('submit', async function (e) {
       e.preventDefault();
       const payload = {};
-      config.fields.forEach(function (field) {
+      for (let i = 0; i < config.fields.length; i++) {
+        const field = config.fields[i];
         const el = formEl.querySelector('#field-' + field.name);
         const raw = el.value.trim();
+        if (!field.optional && raw === '') {
+          onStatus(field.label + ' is required.', true);
+          el.focus();
+          return;
+        }
+        if (field.type === 'text' && raw !== '' && !MEANINGFUL_TEXT.test(raw)) {
+          onStatus(field.label + ' must contain valid text (not random numbers or symbols).', true);
+          el.focus();
+          return;
+        }
+        if (field.type === 'number' && raw !== '') {
+          const num = Number(raw);
+          if (isNaN(num) || num < 0) {
+            onStatus(field.label + ' must be a valid non-negative number.', true);
+            el.focus();
+            return;
+          }
+        }
         payload[field.name] = raw === '' ? null : raw;
-      });
+      }
+      if (payload.start_date && payload.end_date && payload.end_date < payload.start_date) {
+        onStatus('End date cannot be before start date.', true);
+        return;
+      }
+      if (payload.issue_date && payload.expiration_date && payload.expiration_date < payload.issue_date) {
+        onStatus('Expiration date cannot be before issue date.', true);
+        return;
+      }
       try {
         await apiRequest('/students/profile/' + config.endpoint + (editingId ? '/' + editingId : ''), {
           method: editingId ? 'PATCH' : 'POST',
