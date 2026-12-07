@@ -110,10 +110,23 @@
 
   // ---------- AI-generated quiz engine ----------
   const loadingText = document.getElementById('loading-text');
+  const loadingSubtext = document.getElementById('loading-subtext');
   const loadingSpinner = document.getElementById('loading-spinner');
+  const loadingSteps = document.getElementById('loading-steps');
+  const loadingPlaceholders = document.getElementById('loading-placeholders');
   const loadingError = document.getElementById('loading-error');
   const loadingRetryBtn = document.getElementById('loading-retry-btn');
   const loadingCancelBtn = document.getElementById('loading-cancel-btn');
+
+  const QUIZ_TIMEOUT_MS = 45000;
+  const PROGRESS_STAGES = [
+    { delay: 0, text: 'Collecting data…', detail: 'Reading your profile and listed skills.' },
+    { delay: 1200, text: 'AI analyzing your skill set…', detail: 'Calibrating question difficulty to your proficiency levels.' },
+    { delay: 3000, text: 'Test creating…', detail: 'Assembling aptitude and skill-specific questions.' },
+    { delay: 6000, text: 'Test generation in progress…', detail: 'Finalizing your 15-question verification test.' },
+  ];
+  let progressTimers = [];
+  let activeAbortController = null;
 
   const quizSubjectLabel = document.getElementById('quiz-subject-label');
   const quizQuestionCount = document.getElementById('quiz-question-count');
@@ -151,10 +164,47 @@
     return counts.quantitative === 2 && counts.general_knowledge === 2 && counts.verbal_english === 1 && skillCount === 10;
   }
 
-  async function fetchCombinedQuizQuestions() {
+  function setLoadingStage(stageIdx) {
+    const stage = PROGRESS_STAGES[stageIdx] || PROGRESS_STAGES[0];
+    if (loadingText) loadingText.textContent = stage.text;
+    if (loadingSubtext) loadingSubtext.textContent = stage.detail;
+    if (loadingSteps) {
+      loadingSteps.querySelectorAll('.loading-step').forEach(function (el, idx) {
+        const dot = el.querySelector('span');
+        const active = idx === stageIdx;
+        const done = idx < stageIdx;
+        el.classList.toggle('bg-mint/40', active);
+        el.classList.toggle('text-brandDark', active || done);
+        el.classList.toggle('bg-slate-50', !active);
+        el.classList.toggle('text-brandGray', !active && !done);
+        if (dot) {
+          dot.classList.toggle('bg-brandDark', active);
+          dot.classList.toggle('bg-emerald-500', done);
+          dot.classList.toggle('bg-slate-300', !active && !done);
+        }
+      });
+    }
+  }
+
+  function clearLoadingTimers() {
+    progressTimers.forEach(function (id) { clearTimeout(id); });
+    progressTimers = [];
+  }
+
+  function startLoadingStages() {
+    clearLoadingTimers();
+    setLoadingStage(0);
+    PROGRESS_STAGES.slice(1).forEach(function (stage, i) {
+      progressTimers.push(setTimeout(function () { setLoadingStage(i + 1); }, stage.delay));
+    });
+  }
+
+  async function fetchCombinedQuizQuestions(signal) {
     const data = await CareerCoachAPI.apiRequest('/chat/skill-quiz', {
       method: 'POST',
       body: '{}',
+      signal: signal,
+      timeoutMs: QUIZ_TIMEOUT_MS,
     });
     if (!data || !isValidQuiz(data.questions)) {
       throw new Error('Malformed response');
@@ -167,15 +217,26 @@
     launching = true;
     finishing = false;
 
+    if (activeAbortController) {
+      activeAbortController.abort();
+    }
+    activeAbortController = new AbortController();
+    const controller = activeAbortController;
+    const timeoutId = setTimeout(function () { controller.abort(); }, QUIZ_TIMEOUT_MS);
+
     showView(loadingView);
     loadingSpinner.classList.remove('hidden');
     loadingText.classList.remove('hidden');
-    loadingText.textContent = 'Generating your 15-question test…';
+    if (loadingSubtext) loadingSubtext.classList.remove('hidden');
+    if (loadingSteps) loadingSteps.classList.remove('hidden');
+    if (loadingPlaceholders) loadingPlaceholders.classList.remove('hidden');
     loadingError.classList.add('hidden');
     loadingError.classList.remove('flex');
+    startLoadingStages();
 
     try {
-      const questions = await fetchCombinedQuizQuestions();
+      const questions = await fetchCombinedQuizQuestions(controller.signal);
+      clearLoadingTimers();
       activeQuestions = questions;
       currentIndex = 0;
       userAnswers = [];
@@ -187,13 +248,25 @@
       renderQuestion();
       startTimer();
     } catch (err) {
+      clearLoadingTimers();
       loadingSpinner.classList.add('hidden');
       loadingText.classList.add('hidden');
+      if (loadingSubtext) loadingSubtext.classList.add('hidden');
+      if (loadingSteps) loadingSteps.classList.add('hidden');
+      if (loadingPlaceholders) loadingPlaceholders.classList.add('hidden');
       loadingError.classList.remove('hidden');
       loadingError.classList.add('flex');
       const errP = loadingError.querySelector('p');
-      if (errP) errP.textContent = (err && err.message) || "Couldn't generate a test just now.";
+      if (errP) {
+        const isTimeout = err && (err.name === 'AbortError' || /timed out/i.test(err.message || ''));
+        errP.textContent = isTimeout
+          ? 'Test generation timed out. Please try again.'
+          : ((err && err.message) || "Couldn't generate a test just now.");
+      }
     } finally {
+      clearTimeout(timeoutId);
+      clearLoadingTimers();
+      if (activeAbortController === controller) activeAbortController = null;
       launching = false;
     }
   }
@@ -210,6 +283,9 @@
   }
   if (loadingCancelBtn) {
     loadingCancelBtn.addEventListener('click', function () {
+      if (activeAbortController) activeAbortController.abort();
+      clearLoadingTimers();
+      launching = false;
       backToMain();
     });
   }

@@ -64,14 +64,39 @@ var CareerCoachAPI = (function () {
     if (container.dataset) delete container.dataset.ccPrevContent;
   }
 
+  var AUTH_PUBLIC_PATHS = ['/auth/login', '/auth/register', '/auth/forgot-password', '/auth/reset-password'];
+
+  function isPublicAuthPath(path) {
+    return AUTH_PUBLIC_PATHS.some(function (prefix) { return path.indexOf(prefix) === 0; });
+  }
+
   async function apiRequest(path, options) {
-    var token = getToken();
-    var headers = Object.assign({ 'Content-Type': 'application/json' }, (options && options.headers) || {});
+    var opts = options || {};
+    var isAuthPath = isPublicAuthPath(path);
+    var token = isAuthPath ? null : getToken();
+    var headers = Object.assign({ 'Content-Type': 'application/json' }, opts.headers || {});
     if (token) headers['Authorization'] = 'Bearer ' + token;
+
+    var controller = !opts.signal && opts.timeoutMs ? new AbortController() : null;
+    var timeoutId = controller ? setTimeout(function () { controller.abort(); }, opts.timeoutMs) : null;
+    var fetchOptions = Object.assign({}, opts, {
+      headers: headers,
+      signal: opts.signal || (controller ? controller.signal : undefined),
+    });
+    delete fetchOptions.timeoutMs;
+
     showGlobalLoader();
     try {
-      var res = await fetch(path, Object.assign({}, options, { headers: headers }));
-      if (res.status === 401 && (token || window.CC_SSR)) {
+      var res;
+      try {
+        res = await fetch(path, fetchOptions);
+      } catch (fetchErr) {
+        if (fetchErr && fetchErr.name === 'AbortError') {
+          throw new Error('Request timed out. Please try again.');
+        }
+        throw fetchErr;
+      }
+      if (res.status === 401 && !isAuthPath && (token || window.CC_SSR) && window.location.pathname.indexOf('login2.html') === -1) {
         window.location.href = '/html/login2.html';
         throw new Error('Not authenticated');
       }
@@ -84,6 +109,7 @@ var CareerCoachAPI = (function () {
       }
       return data;
     } finally {
+      if (timeoutId) clearTimeout(timeoutId);
       hideGlobalLoader();
     }
   }

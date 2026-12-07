@@ -121,6 +121,7 @@
       const data = await CareerCoachAPI.apiRequest('/chat', {
         method: 'POST',
         body: JSON.stringify({ message: text, conversation_id: currentConversationId }),
+        timeoutMs: 35000,
       });
       const reply = (data && data.reply) || 'Sorry, I could not reply just now.';
       if (thinking.parentNode) thinking.parentNode.removeChild(thinking);
@@ -129,7 +130,7 @@
         const isNew = currentConversationId !== data.conversation_id;
         currentConversationId = data.conversation_id;
         if (isNew) history.replaceState(null, '', BASE_URL + '?c=' + encodeURIComponent(currentConversationId));
-        await refreshHistory();
+        refreshHistory();
         if (pathsPanel) {
           pathsPanel.dataset.hasChats = '1';
           loadCareerPaths(true);
@@ -141,6 +142,7 @@
     } finally {
       chatBusy = false;
       chatForm.querySelectorAll('input, button').forEach(function (el) { el.disabled = false; });
+      if (chatInput) chatInput.focus();
     }
   }
 

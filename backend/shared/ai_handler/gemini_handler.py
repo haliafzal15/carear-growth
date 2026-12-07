@@ -9,6 +9,19 @@ logger = logging.getLogger(__name__)
 
 _GEMINI_API_BASE = "https://generativelanguage.googleapis.com/v1beta/models"
 _THINK_BLOCK_RE = re.compile(r"<think>.*?</think>", re.DOTALL | re.IGNORECASE)
+_SHARED_CLIENTS: dict[float, httpx.AsyncClient] = {}
+
+
+def _get_shared_client(timeout: float) -> httpx.AsyncClient:
+    """Reuse an AsyncClient per timeout to pool TCP/TLS connections across requests."""
+    client = _SHARED_CLIENTS.get(timeout)
+    if client is None or client.is_closed:
+        client = httpx.AsyncClient(
+            timeout=timeout,
+            limits=httpx.Limits(max_connections=20, max_keepalive_connections=10),
+        )
+        _SHARED_CLIENTS[timeout] = client
+    return client
 
 
 class GeminiError(Exception):
@@ -189,12 +202,12 @@ class GeminiHandler:
         }
         url = f"{_GEMINI_API_BASE}/{model_name}:generateContent"
 
-        client_kwargs: dict = {"timeout": self.timeout}
-        if self._transport is not None:
-            client_kwargs["transport"] = self._transport
-
         try:
-            async with httpx.AsyncClient(**client_kwargs) as client:
+            if self._transport is not None:
+                async with httpx.AsyncClient(timeout=self.timeout, transport=self._transport) as client:
+                    response = await client.post(url, json=payload, headers=headers)
+            else:
+                client = _get_shared_client(self.timeout)
                 response = await client.post(url, json=payload, headers=headers)
         except httpx.HTTPError as exc:
             raise GeminiError(f"Gemini request failed for {model_name}: {exc}") from exc

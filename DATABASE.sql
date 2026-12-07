@@ -1060,3 +1060,25 @@ CREATE TABLE extraction_runs (
 
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
+
+
+-- ============================================================
+-- STATIC QUESTION BANK
+-- ============================================================
+
+CREATE TABLE question_bank (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    category VARCHAR(64) NOT NULL,
+    skill_name VARCHAR(80),
+    difficulty VARCHAR(24) NOT NULL DEFAULT 'intermediate',
+    question_text VARCHAR(500) NOT NULL,
+    options JSONB NOT NULL,
+    correct_index INTEGER NOT NULL CHECK (correct_index BETWEEN 0 AND 3),
+    is_active BOOLEAN NOT NULL DEFAULT TRUE,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    CONSTRAINT uq_question_bank_entry UNIQUE (category, skill_name, question_text)
+);
+
+CREATE INDEX ix_question_bank_category ON question_bank(category);
+CREATE INDEX ix_question_bank_skill_name ON question_bank(skill_name);

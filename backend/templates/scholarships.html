@@ -70,10 +70,17 @@
                 <div class="text-right shrink-0"><p class="text-xs text-brandGray uppercase tracking-wide">Award</p><p class="text-sm font-semibold text-brandDark mt-0.5">{{ s.amount | money }}</p></div>
               </div>
               {% if s.description %}<p class="text-xs text-brandGray leading-relaxed mb-3">{{ s.description }}</p>{% endif %}
+              {% set eff_end = s.end_date or s.deadline %}
               <div class="mb-3 space-y-1.5">
-                <p class="text-xs text-brandGray flex items-center gap-1.5"><i class="bi bi-calendar3"></i> Valid: {% if s.start_date %}{{ s.start_date | date_fmt }}{% else %}Jan 2026{% endif %} – {% if s.end_date or s.deadline %}{{ (s.end_date or s.deadline) | date_fmt }}{% else %}Dec 2027{% endif %}</p>
+                {% if s.start_date and eff_end %}
+                <p class="text-xs text-brandGray flex items-center gap-1.5"><i class="bi bi-calendar3"></i> Valid: {{ s.start_date | date_fmt }} – {{ eff_end | date_fmt }}</p>
+                {% elif eff_end %}
+                <p class="text-xs text-brandGray flex items-center gap-1.5"><i class="bi bi-calendar3"></i> Deadline: {{ eff_end | date_fmt }}</p>
+                {% else %}
+                <p class="text-xs text-brandGray flex items-center gap-1.5"><i class="bi bi-calendar3"></i> Open / Rolling</p>
+                {% endif %}
                 <div class="flex items-center gap-1.5">
-                  <span class="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full"><i class="bi bi-clock-history"></i> Valid until {{ (s.end_date or s.deadline).year if (s.end_date or s.deadline) else '2027' }}</span>
+                  <span class="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full"><i class="bi bi-clock-history"></i> {% if eff_end %}Valid until {{ eff_end.year }}{% else %}Open / Rolling{% endif %}</span>
                 </div>
               </div>
               <div class="mt-auto flex items-center justify-end gap-2">

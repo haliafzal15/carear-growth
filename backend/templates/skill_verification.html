@@ -151,10 +151,21 @@
 
         <!-- ===== VIEW: loading (AI generating quiz) ===== -->
         <div id="loading-view" class="hidden">
-          <div class="bg-white rounded-2xl p-10 shadow-premium border border-white/60 flex flex-col items-center justify-center text-center gap-4">
+          <div class="bg-white rounded-2xl p-8 md:p-10 shadow-premium border border-white/60 flex flex-col items-center justify-center text-center gap-4">
             <div id="loading-spinner" class="w-10 h-10 rounded-full border-[3px] border-brandBg border-t-brandDark animate-spin"></div>
-            <p id="loading-text" class="text-sm font-semibold text-brandDark">Generating your test…</p>
-            <p class="text-xs text-brandGray max-w-xs">Putting together 15 questions: quantitative, general knowledge, verbal &amp; English, and your listed skills.</p>
+            <p id="loading-text" class="text-base font-semibold text-brandDark" aria-live="polite">Collecting data…</p>
+            <p id="loading-subtext" class="text-xs text-brandGray max-w-sm">Putting together 15 questions: quantitative, general knowledge, verbal &amp; English, and your listed skills.</p>
+            <div id="loading-steps" class="w-full max-w-sm grid grid-cols-2 gap-2 text-left mt-1" aria-hidden="true">
+              <div class="loading-step flex items-center gap-2 rounded-lg bg-slate-50 px-3 py-2 text-xs font-medium text-brandGray" data-step="0"><span class="w-2 h-2 rounded-full bg-slate-300 shrink-0"></span><span>Collecting data</span></div>
+              <div class="loading-step flex items-center gap-2 rounded-lg bg-slate-50 px-3 py-2 text-xs font-medium text-brandGray" data-step="1"><span class="w-2 h-2 rounded-full bg-slate-300 shrink-0"></span><span>AI analyzing skill set</span></div>
+              <div class="loading-step flex items-center gap-2 rounded-lg bg-slate-50 px-3 py-2 text-xs font-medium text-brandGray" data-step="2"><span class="w-2 h-2 rounded-full bg-slate-300 shrink-0"></span><span>Test creating</span></div>
+              <div class="loading-step flex items-center gap-2 rounded-lg bg-slate-50 px-3 py-2 text-xs font-medium text-brandGray" data-step="3"><span class="w-2 h-2 rounded-full bg-slate-300 shrink-0"></span><span>Generation in progress</span></div>
+            </div>
+            <div id="loading-placeholders" class="w-full max-w-sm space-y-2.5 mt-2 animate-pulse" aria-hidden="true">
+              <div class="h-3 bg-slate-100 rounded-full w-3/4 mx-auto"></div>
+              <div class="h-9 bg-slate-100 rounded-xl w-full"></div>
+              <div class="h-9 bg-slate-100 rounded-xl w-full"></div>
+            </div>
             <div id="loading-error" class="hidden flex-col items-center gap-3">
               <p class="text-sm text-rose-600 font-semibold">Couldn't generate a test just now.</p>
               <div class="flex gap-3">
