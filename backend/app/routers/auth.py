@@ -2,7 +2,7 @@ import asyncio
 from datetime import datetime, timedelta, timezone
 
 from fastapi import APIRouter, Depends, HTTPException, Response, status
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from ..db import get_db
@@ -38,7 +38,7 @@ router = APIRouter(prefix="/auth", tags=["auth"])
 @router.post("/register", response_model=Token, status_code=status.HTTP_201_CREATED)
 async def register(payload: RegisterRequest, response: Response, db: AsyncSession = Depends(get_db)):
     existing = await db.execute(
-        select(User).where((User.email == payload.email) | (User.username == payload.username))
+        select(User).where((func.lower(User.email) == payload.email) | (User.username == payload.username))
     )
     if existing.scalar_one_or_none() is not None:
         raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="Email or username already registered")
@@ -60,7 +60,7 @@ async def register(payload: RegisterRequest, response: Response, db: AsyncSessio
 
 @router.post("/login", response_model=Token)
 async def login(payload: LoginRequest, response: Response, db: AsyncSession = Depends(get_db)):
-    result = await db.execute(select(User).where(User.email == payload.email))
+    result = await db.execute(select(User).where(func.lower(User.email) == payload.email))
     user = result.scalar_one_or_none()
 
     invalid_credentials = HTTPException(
@@ -82,7 +82,7 @@ async def logout(response: Response):
 
 @router.post("/forgot-password", status_code=status.HTTP_202_ACCEPTED)
 async def forgot_password(payload: ForgotPasswordRequest, db: AsyncSession = Depends(get_db)):
-    result = await db.execute(select(User).where(User.email == payload.email))
+    result = await db.execute(select(User).where(func.lower(User.email) == payload.email))
     user = result.scalar_one_or_none()
 
     # Always respond the same way so we don't leak which emails are registered.

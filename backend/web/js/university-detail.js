@@ -64,7 +64,12 @@
 
   document.getElementById('scholarshipsList').addEventListener('click', function (e) {
     const card = e.target.closest('.scholarship-card');
-    if (card) startApplication(card, card.dataset.programId, card.dataset.scholarshipId);
+    if (!card) return;
+    if (card.dataset.deadlinePassed === '1') {
+      CareerCoachAPI.toast('This scholarship deadline has passed.', true);
+      return;
+    }
+    startApplication(card, card.dataset.programId, card.dataset.scholarshipId);
   });
   document.getElementById('programsList').addEventListener('click', function (e) {
     const card = e.target.closest('.program-card');

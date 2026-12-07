@@ -49,6 +49,7 @@ class UniversityOut(ORMModel, UniversityBase):
     scholarship_start_date: Optional[date] = None
     scholarship_end_date: Optional[date] = None
     scholarship_timeframe: Optional[str] = None
+    scholarship_deadline_passed: bool = False
 
 
 # --- Program ---
@@ -126,6 +127,7 @@ class ScholarshipOut(ORMModel, ScholarshipBase):
     created_at: datetime
     updated_at: datetime
     timeframe: Optional[str] = None
+    deadline_passed: bool = False
 
     @model_validator(mode="after")
     def populate_timeframe_and_dates(self) -> "ScholarshipOut":
@@ -134,8 +136,11 @@ class ScholarshipOut(ORMModel, ScholarshipBase):
             self.end_date = eff_end
         if self.deadline is None and eff_end is not None:
             self.deadline = eff_end
+        self.deadline_passed = eff_end is not None and eff_end < date.today()
         if not self.timeframe:
-            if self.start_date and eff_end:
+            if self.deadline_passed and eff_end is not None:
+                self.timeframe = f"Deadline over (ended {eff_end.strftime('%d %b %Y')})"
+            elif self.start_date and eff_end:
                 self.timeframe = f"Valid from {self.start_date.strftime('%b %Y')} until {eff_end.strftime('%b %Y')} (Valid until {eff_end.year})"
             elif eff_end:
                 self.timeframe = f"Valid until {eff_end.year}"

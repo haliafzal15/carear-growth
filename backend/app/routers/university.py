@@ -151,12 +151,19 @@ def _to_university_out(
     average_fee: Optional[float] = None,
     schol_start: Optional[date] = None,
     schol_end: Optional[date] = None,
+    deadline_passed: bool = False,
 ) -> UniversityOut:
     data = UniversityOut.model_validate(university).model_dump()
     data["average_fee"] = average_fee
     data["scholarship_start_date"] = schol_start
     data["scholarship_end_date"] = schol_end
-    if schol_end and schol_start:
+    data["scholarship_deadline_passed"] = deadline_passed
+    if deadline_passed:
+        data["scholarships_available"] = False
+        data["scholarship_timeframe"] = (
+            f"Deadline over (ended {schol_end.strftime('%d %b %Y')})" if schol_end else "Deadline over"
+        )
+    elif schol_end and schol_start:
         data["scholarship_timeframe"] = f"Valid from {schol_start.strftime('%b %Y')} until {schol_end.strftime('%b %Y')} (Valid until {schol_end.year})"
     elif schol_end:
         data["scholarship_timeframe"] = f"Valid until {schol_end.year}"
@@ -192,10 +199,12 @@ async def list_universities(
         .correlate(University)
         .scalar_subquery()
     )
-    query = select(University, avg_fee_col, schol_start_col, schol_end_col).where(University.deleted_at.is_(None))
-
-    # Automatic removal when dummy dates expire:
-    # A university with scholarships must have at least one active (non-expired) scholarship.
+    any_schol_end_col = (
+        select(func.max(func.coalesce(Scholarship.end_date, Scholarship.deadline)))
+        .where(Scholarship.university_id == University.id, Scholarship.deleted_at.is_(None))
+        .correlate(University)
+        .scalar_subquery()
+    )
     any_schol_subquery = select(Scholarship.id).where(
         Scholarship.university_id == University.id,
         Scholarship.deleted_at.is_(None),
@@ -204,7 +213,15 @@ async def list_universities(
         Scholarship.university_id == University.id,
         scholarship_open(),
     )
-    query = query.where(~any_schol_subquery.exists() | active_schol_subquery.exists())
+    query = select(
+        University,
+        avg_fee_col,
+        schol_start_col,
+        schol_end_col,
+        any_schol_end_col,
+        any_schol_subquery.exists(),
+        active_schol_subquery.exists(),
+    ).where(University.deleted_at.is_(None))
 
     if country:
         query = query.where(University.country == country)
@@ -226,7 +243,19 @@ async def list_universities(
         )
 
     result = await db.execute(query)
-    return [_to_university_out(uni, avg_fee, s_start, s_end) for uni, avg_fee, s_start, s_end in result.all()]
+    items: List[UniversityOut] = []
+    for uni, avg_fee, s_start, s_end, any_end, has_any, has_open in result.all():
+        expired = bool(has_any and not has_open)
+        items.append(
+            _to_university_out(
+                uni,
+                avg_fee,
+                s_start,
+                any_end if expired else s_end,
+                deadline_passed=expired,
+            )
+        )
+    return items
 
 
 @router.post("", response_model=UniversityOut, status_code=status.HTTP_201_CREATED)
@@ -346,38 +375,41 @@ async def recommended_universities(
 async def get_university(university_id: UUID, db: AsyncSession = Depends(get_db)):
     university = await _get_university_or_404(university_id, db)
 
-    # Check if university's scholarship deadline has expired
-    any_schol_count = await db.scalar(
-        select(func.count(Scholarship.id)).where(Scholarship.university_id == university_id, Scholarship.deleted_at.is_(None))
-    )
-    active_schol_count = await db.scalar(
-        select(func.count(Scholarship.id)).where(Scholarship.university_id == university_id, scholarship_open())
-    )
-    if (any_schol_count or 0) > 0 and (active_schol_count or 0) == 0:
-        raise HTTPException(
-            status_code=status.HTTP_404_NOT_FOUND,
-            detail="University is no longer available as its scholarship deadline has passed.",
-        )
-
     average_fee = await _average_fee(university_id, db)
-    schol_dates = await db.execute(
-        select(
-            func.min(Scholarship.start_date),
-            func.max(func.coalesce(Scholarship.end_date, Scholarship.deadline)),
-        ).where(Scholarship.university_id == university_id, scholarship_open())
+    programs_result = await db.execute(
+        select(Program).where(Program.university_id == university_id, Program.deleted_at.is_(None))
     )
-    s_start, s_end = schol_dates.one()
-
-    programs_result = await db.execute(select(Program).where(Program.university_id == university_id, Program.deleted_at.is_(None)))
     scholarships_result = await db.execute(
-        select(Scholarship).where(Scholarship.university_id == university_id, scholarship_open())
+        select(Scholarship).where(Scholarship.university_id == university_id, Scholarship.deleted_at.is_(None))
     )
+    scholarships = list(scholarships_result.scalars().all())
+    today = date.today()
+    open_scholarships = [
+        s for s in scholarships if (s.end_date or s.deadline) is None or (s.end_date or s.deadline) >= today
+    ]
+    deadline_passed = bool(scholarships) and not open_scholarships
 
-    base_data = _to_university_out(university, average_fee, s_start, s_end).model_dump()
+    if deadline_passed:
+        s_start = None
+        expired_ends = [s.end_date or s.deadline for s in scholarships if (s.end_date or s.deadline) is not None]
+        s_end = max(expired_ends) if expired_ends else None
+    else:
+        open_starts = [s.start_date for s in open_scholarships if s.start_date is not None]
+        open_ends = [s.end_date or s.deadline for s in open_scholarships if (s.end_date or s.deadline) is not None]
+        s_start = min(open_starts) if open_starts else None
+        s_end = max(open_ends) if open_ends else None
+
+    base_data = _to_university_out(
+        university,
+        average_fee,
+        s_start,
+        s_end,
+        deadline_passed=deadline_passed,
+    ).model_dump()
     return UniversityDetailOut(
         **base_data,
         programs=programs_result.scalars().all(),
-        scholarships=scholarships_result.scalars().all(),
+        scholarships=scholarships,
     )
 
 

@@ -12,6 +12,7 @@ import asyncio
 
 from backend.app.db import AsyncSessionLocal
 from backend.app.models.university import FeeFrequency, Program, Scholarship, University
+from backend.seed_question_bank import seed_question_bank
 
 SEED_DIR = Path(__file__).parent / "data" / "seed"
 
@@ -219,6 +220,7 @@ async def seed(session: AsyncSession) -> tuple[int, int, int, int, int]:
         existing_scholarships_by_uni[university.id][normalize_name(row["title"])] = scholarship
         scholarship_added += 1
 
+    await seed_question_bank(session)
     await session.commit()
     return uni_added, uni_logo_backfilled, program_added, scholarship_added, scholarship_deadlines_backfilled
 

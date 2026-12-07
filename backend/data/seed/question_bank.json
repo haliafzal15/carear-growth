@@ -1,0 +1,279 @@
+[
+  {
+    "category": "quantitative",
+    "skill_name": null,
+    "difficulty": "intermediate",
+    "question_text": "A university tuition fee increases by 15% from $20,000. What is the new tuition fee?",
+    "options": ["$21,500", "$22,000", "$23,000", "$23,500"],
+    "correct_index": 2
+  },
+  {
+    "category": "quantitative",
+    "skill_name": null,
+    "difficulty": "intermediate",
+    "question_text": "If 3x + 7 = 22, what is the value of 2x - 1?",
+    "options": ["7", "9", "10", "11"],
+    "correct_index": 1
+  },
+  {
+    "category": "quantitative",
+    "skill_name": null,
+    "difficulty": "intermediate",
+    "question_text": "The ratio of international students to domestic students in a program is 3:5. If there are 400 students total, how many are international?",
+    "options": ["120", "150", "160", "240"],
+    "correct_index": 1
+  },
+  {
+    "category": "quantitative",
+    "skill_name": null,
+    "difficulty": "intermediate",
+    "question_text": "A student scores 72, 84, 90, and 74 on four exams. What is the arithmetic mean score?",
+    "options": ["78", "79", "80", "82"],
+    "correct_index": 2
+  },
+  {
+    "category": "quantitative",
+    "skill_name": null,
+    "difficulty": "intermediate",
+    "question_text": "A scholarship covers 40% of a $25,000 annual fee. How much remains to be paid?",
+    "options": ["$10,000", "$12,500", "$15,000", "$17,500"],
+    "correct_index": 2
+  },
+  {
+    "category": "quantitative",
+    "skill_name": null,
+    "difficulty": "intermediate",
+    "question_text": "If a train travels 270 km in 3 hours, how far will it travel in 5 hours at the same speed?",
+    "options": ["420 km", "440 km", "450 km", "480 km"],
+    "correct_index": 2
+  },
+  {
+    "category": "general_knowledge",
+    "skill_name": null,
+    "difficulty": "intermediate",
+    "question_text": "Which standardized test is primarily used to assess English language proficiency for university admissions in the UK, Australia, and Canada?",
+    "options": ["GMAT", "IELTS", "SAT", "MCAT"],
+    "correct_index": 1
+  },
+  {
+    "category": "general_knowledge",
+    "skill_name": null,
+    "difficulty": "intermediate",
+    "question_text": "In higher education, what does the acronym STEM stand for?",
+    "options": [
+      "Science, Technology, Engineering, and Mathematics",
+      "Systems, Teaching, Economics, and Management",
+      "Science, Theory, Education, and Medicine",
+      "Statistics, Technology, Energy, and Mechanics"
+    ],
+    "correct_index": 0
+  },
+  {
+    "category": "general_knowledge",
+    "skill_name": null,
+    "difficulty": "intermediate",
+    "question_text": "Which document is typically required in graduate school applications to explain a candidate's academic goals and motivation?",
+    "options": ["Transcript of Records", "Statement of Purpose", "Birth Certificate", "Bank Solvency Letter"],
+    "correct_index": 1
+  },
+  {
+    "category": "general_knowledge",
+    "skill_name": null,
+    "difficulty": "intermediate",
+    "question_text": "Which European country is widely known for offering tuition-free or very low-tuition public university education to international students?",
+    "options": ["United Kingdom", "Germany", "Switzerland", "Netherlands"],
+    "correct_index": 1
+  },
+  {
+    "category": "general_knowledge",
+    "skill_name": null,
+    "difficulty": "intermediate",
+    "question_text": "What is the primary purpose of the GRE (Graduate Record Examination)?",
+    "options": [
+      "Medical licensing",
+      "Graduate school admissions across multiple disciplines",
+      "High school graduation",
+      "Visa sponsorship verification"
+    ],
+    "correct_index": 1
+  },
+  {
+    "category": "general_knowledge",
+    "skill_name": null,
+    "difficulty": "intermediate",
+    "question_text": "Which organization publishes the annual World University Rankings alongside QS?",
+    "options": ["Times Higher Education", "World Bank", "UNESCO", "OECD"],
+    "correct_index": 0
+  },
+  {
+    "category": "verbal_english",
+    "skill_name": null,
+    "difficulty": "intermediate",
+    "question_text": "Choose the word closest in meaning to 'pragmatic':",
+    "options": ["Idealistic", "Practical", "Hesitant", "Verbose"],
+    "correct_index": 1
+  },
+  {
+    "category": "verbal_english",
+    "skill_name": null,
+    "difficulty": "intermediate",
+    "question_text": "Identify the grammatically correct sentence:",
+    "options": [
+      "Neither the professor nor the students was late.",
+      "Neither the professor nor the students were late.",
+      "Neither the professor or the students were late.",
+      "Neither the professor nor the students is late."
+    ],
+    "correct_index": 1
+  },
+  {
+    "category": "verbal_english",
+    "skill_name": null,
+    "difficulty": "intermediate",
+    "question_text": "Choose the word that best completes the sentence: 'Her research findings were _______ by three independent laboratories.'",
+    "options": ["corroborated", "fabricate", "abstained", "diverted"],
+    "correct_index": 0
+  },
+  {
+    "category": "verbal_english",
+    "skill_name": null,
+    "difficulty": "intermediate",
+    "question_text": "What is the antonym of 'concise'?",
+    "options": ["Brief", "Succinct", "Verbose", "Clear"],
+    "correct_index": 2
+  },
+  {
+    "category": "verbal_english",
+    "skill_name": null,
+    "difficulty": "intermediate",
+    "question_text": "Choose the sentence with correct punctuation:",
+    "options": [
+      "However, the deadline was extended by two weeks.",
+      "However the deadline, was extended by two weeks.",
+      "However; the deadline was extended by two weeks.",
+      "However the deadline was extended, by two weeks."
+    ],
+    "correct_index": 0
+  },
+  {
+    "category": "skill",
+    "skill_name": "Python",
+    "difficulty": "intermediate",
+    "question_text": "Which built-in Python data structure preserves insertion order and stores unique elements?",
+    "options": ["list", "dict", "set", "tuple"],
+    "correct_index": 1
+  },
+  {
+    "category": "skill",
+    "skill_name": "Python",
+    "difficulty": "intermediate",
+    "question_text": "What does a Python list comprehension `[x * 2 for x in range(3)]` evaluate to?",
+    "options": ["[0, 2, 4]", "[2, 4, 6]", "[0, 1, 2]", "[1, 2, 3]"],
+    "correct_index": 0
+  },
+  {
+    "category": "skill",
+    "skill_name": "Python",
+    "difficulty": "intermediate",
+    "question_text": "Which keyword is used in Python to define a generator function?",
+    "options": ["return", "async", "yield", "lambda"],
+    "correct_index": 2
+  },
+  {
+    "category": "skill",
+    "skill_name": "SQL",
+    "difficulty": "intermediate",
+    "question_text": "Which SQL clause is used to filter groups created by GROUP BY?",
+    "options": ["WHERE", "HAVING", "ORDER BY", "DISTINCT"],
+    "correct_index": 1
+  },
+  {
+    "category": "skill",
+    "skill_name": "SQL",
+    "difficulty": "intermediate",
+    "question_text": "What does a LEFT JOIN return when there is no matching row in the right table?",
+    "options": [
+      "The left row is omitted",
+      "An error is raised",
+      "The left row with NULLs for right-table columns",
+      "Only right-table rows"
+    ],
+    "correct_index": 2
+  },
+  {
+    "category": "skill",
+    "skill_name": "JavaScript",
+    "difficulty": "intermediate",
+    "question_text": "Which method creates a new array populated with the results of calling a function on every element?",
+    "options": ["forEach()", "map()", "filter()", "reduce()"],
+    "correct_index": 1
+  },
+  {
+    "category": "skill",
+    "skill_name": "JavaScript",
+    "difficulty": "intermediate",
+    "question_text": "What does `===` check in JavaScript?",
+    "options": [
+      "Value equality with type coercion",
+      "Strict equality of both value and type",
+      "Reference equality only",
+      "Assignment"
+    ],
+    "correct_index": 1
+  },
+  {
+    "category": "skill",
+    "skill_name": "Communication",
+    "difficulty": "intermediate",
+    "question_text": "When delivering complex technical updates to non-technical stakeholders, what is the most effective approach?",
+    "options": [
+      "Include every low-level implementation detail",
+      "Lead with business impact, key outcomes, and clear next steps",
+      "Use internal acronyms without explanation",
+      "Skip questions to save time"
+    ],
+    "correct_index": 1
+  },
+  {
+    "category": "skill",
+    "skill_name": "Leadership",
+    "difficulty": "intermediate",
+    "question_text": "When two team members disagree on a technical approach, what should an effective leader do first?",
+    "options": [
+      "Immediately pick the senior person's idea",
+      "Facilitate a structured discussion focused on requirements and trade-offs",
+      "Ignore the conflict until the deadline",
+      "Reassign both members to different teams"
+    ],
+    "correct_index": 1
+  },
+  {
+    "category": "skill",
+    "skill_name": "Data Analysis",
+    "difficulty": "intermediate",
+    "question_text": "Which metric is least sensitive to extreme outliers in a skewed dataset?",
+    "options": ["Arithmetic mean", "Range", "Median", "Standard deviation"],
+    "correct_index": 2
+  },
+  {
+    "category": "skill",
+    "skill_name": "Project Management",
+    "difficulty": "intermediate",
+    "question_text": "What is the primary purpose of a project retrospective?",
+    "options": [
+      "Assign blame for missed deadlines",
+      "Reflect on what went well and identify concrete process improvements",
+      "Replace sprint planning",
+      "Approve budget increases"
+    ],
+    "correct_index": 1
+  },
+  {
+    "category": "skill",
+    "skill_name": "React",
+    "difficulty": "intermediate",
+    "question_text": "Which React hook is used to perform side effects such as data fetching or subscriptions?",
+    "options": ["useState", "useMemo", "useEffect", "useRef"],
+    "correct_index": 2
+  }
+]

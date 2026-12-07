@@ -13,3 +13,4 @@ from .student import (  # noqa: F401
 from .university import University, Program, Scholarship  # noqa: F401
 from .application import Application, ApplicationChecklistItem  # noqa: F401
 from .chat import ChatConversation, ChatMessage  # noqa: F401
+from .question_bank import QuestionBank  # noqa: F401

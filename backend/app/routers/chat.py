@@ -2,8 +2,10 @@ from __future__ import annotations
 
 import asyncio
 import logging
+import random
 import re
-from datetime import datetime, timedelta, timezone
+import time
+from datetime import date, datetime, timedelta, timezone
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, HTTPException, status
@@ -25,6 +27,7 @@ from ..dto.chat import (
     SkillQuizQuestion,
 )
 from ..models.chat import ChatConversation, ChatMessage
+from ..models.question_bank import QuestionBank
 from ..models.user import User
 from ..models.student import StudentProfile, StudentSkill
 from ..models.university import Program, Scholarship, University, scholarship_open
@@ -205,7 +208,24 @@ async def _matching_programs_text(db: AsyncSession, terms: list[str]) -> str:
     return "\n".join(lines)
 
 
-async def _load_catalog(db: AsyncSession, topic_texts: list[str] | None = None) -> str:
+_CATALOG_CACHE_TTL_SECONDS = 120.0
+_catalog_cache: dict[str, object] = {"day": None, "expires_at": 0.0, "text": None}
+
+
+def clear_catalog_cache() -> None:
+    _catalog_cache.update({"day": None, "expires_at": 0.0, "text": None})
+
+
+async def _load_general_catalog(db: AsyncSession) -> str:
+    today = date.today()
+    now = time.monotonic()
+    if (
+        _catalog_cache["day"] == today
+        and _catalog_cache["expires_at"] > now
+        and _catalog_cache["text"] is not None
+    ):
+        return str(_catalog_cache["text"])
+
     uni_result = await db.execute(
         select(University)
         .where(University.deleted_at.is_(None))
@@ -223,6 +243,14 @@ async def _load_catalog(db: AsyncSession, topic_texts: list[str] | None = None) 
         select(Scholarship).where(Scholarship.university_id.in_(ids), scholarship_open())
     )
     general = _catalog_text(universities, list(prog_result.scalars().all()), list(schol_result.scalars().all()))
+    _catalog_cache.update({"day": today, "expires_at": now + _CATALOG_CACHE_TTL_SECONDS, "text": general})
+    return general
+
+
+async def _load_catalog(db: AsyncSession, topic_texts: list[str] | None = None) -> str:
+    general = await _load_general_catalog(db)
+    if general == "(catalog is empty)":
+        return general
     matching = await _matching_programs_text(db, _topic_terms(topic_texts or []))
     return matching + "\n\nGENERAL CATALOG:\n" + general if matching else general
 
@@ -356,17 +384,19 @@ async def chat(
         for item in (payload.history or [])[-10:]:
             history.append({"role": item.role, "content": item.content})
 
-    user_turns = [m["content"] for m in history if m["role"] == "user"][-3:] + [payload.message]
-    catalog = await _load_catalog(db, user_turns)
-    system = _SYSTEM + "\n\nCATALOG:\n" + catalog
     message = payload.message.strip()
 
     if _GREETING_RE.match(message):
-        # Plain greetings never need the model (and it sometimes refuses them).
+        # Plain greetings never need catalog queries or the model.
         reply, table = GREETING_REPLY, None
     else:
+        user_turns = [m["content"] for m in history if m["role"] == "user"][-3:] + [payload.message]
+        catalog = await _load_catalog(db, user_turns)
+        system = _SYSTEM + "\n\nCATALOG:\n" + catalog
         try:
-            data = await GeminiHandler().generate_json(system, message, history=history, plain_text_ok=True)
+            data = await GeminiHandler().generate_json(
+                system, message, history=history, max_tokens=2048, plain_text_ok=True
+            )
         except GeminiError as exc:
             logger.exception("Career Clarity Gemini failed: %s", exc)
             raise HTTPException(
@@ -654,7 +684,7 @@ async def _generate_other_questions(
         for section, count in _OTHER_QUOTA.items()
     )
     user_prompt = f"{skills_block}\n\nGenerate exactly {_OTHER_QUESTION_COUNT} questions in this mix:\n{mix}"
-    data = await handler.generate_json(_QUIZ_SYSTEM, user_prompt)
+    data = await handler.generate_json(_QUIZ_SYSTEM, user_prompt, max_tokens=2048)
     return _parse_quiz_questions(data)
 
 
@@ -687,20 +717,102 @@ def _parse_skill_questions(raw) -> list[SkillQuizQuestion]:
     return questions
 
 
+async def load_static_aptitude_questions(
+    db: AsyncSession,
+    quota: dict[str, int],
+) -> list[SkillQuizQuestion]:
+    """Fetch static aptitude questions from `question_bank` up to each section's quota."""
+    if not quota:
+        return []
+    result = await db.execute(
+        select(QuestionBank).where(
+            QuestionBank.is_active.is_(True),
+            QuestionBank.category.in_(list(quota.keys())),
+        )
+    )
+    by_category: dict[str, list[QuestionBank]] = {k: [] for k in quota}
+    for row in result.scalars().all():
+        if (
+            row.category in by_category
+            and isinstance(row.options, list)
+            and len(row.options) == 4
+            and isinstance(row.correct_index, int)
+            and 0 <= row.correct_index <= 3
+        ):
+            by_category[row.category].append(row)
+
+    selected: list[SkillQuizQuestion] = []
+    for category, needed in quota.items():
+        bucket = by_category.get(category, [])
+        random.shuffle(bucket)
+        for row in bucket[:needed]:
+            selected.append(
+                SkillQuizQuestion(
+                    section=category,
+                    q=row.question_text,
+                    options=[str(o) for o in row.options],
+                    correct=row.correct_index,
+                )
+            )
+    return selected
+
+
+async def load_static_skill_questions(
+    db: AsyncSession,
+    skills: list[StudentSkill],
+    max_count: int = 5,
+) -> list[SkillQuizQuestion]:
+    """Fetch matching skill questions from `question_bank` for the student's listed skills."""
+    if not skills or max_count <= 0:
+        return []
+    skill_lookup = {s.skill_name.strip().lower(): s.skill_name.strip() for s in skills if s.skill_name}
+    if not skill_lookup:
+        return []
+    result = await db.execute(
+        select(QuestionBank).where(
+            QuestionBank.is_active.is_(True),
+            QuestionBank.category == "skill",
+            func.lower(QuestionBank.skill_name).in_(list(skill_lookup.keys())),
+        )
+    )
+    candidates: list[SkillQuizQuestion] = []
+    for row in result.scalars().all():
+        key = (row.skill_name or "").strip().lower()
+        canonical_skill = skill_lookup.get(key)
+        if (
+            canonical_skill
+            and isinstance(row.options, list)
+            and len(row.options) == 4
+            and isinstance(row.correct_index, int)
+            and 0 <= row.correct_index <= 3
+        ):
+            candidates.append(
+                SkillQuizQuestion(
+                    section=canonical_skill,
+                    q=row.question_text,
+                    options=[str(o) for o in row.options],
+                    correct=row.correct_index,
+                )
+            )
+    random.shuffle(candidates)
+    return candidates[:max_count]
+
+
 async def _generate_skill_group_questions(
     handler: GeminiHandler,
     skills_group: list[StudentSkill],
     skills_block: str,
+    count: int = _SKILL_GROUP_QUESTIONS,
 ) -> list[SkillQuizQuestion]:
     group = skills_group if skills_group else None
     if group:
         names = ", ".join(f'"{s.skill_name}"' for s in group)
-        focus = f"Generate exactly {_SKILL_GROUP_QUESTIONS} questions, only about these skills: {names}."
+        focus = f"Generate exactly {count} questions, only about these skills: {names}."
     else:
-        focus = f"Generate exactly {_SKILL_GROUP_QUESTIONS} questions covering the student's listed skills."
+        focus = f"Generate exactly {count} questions covering the student's listed skills."
     user_prompt = f"{skills_block}\n\n{focus}"
-    data = await handler.generate_json(_SKILL_QUIZ_SYSTEM, user_prompt)
-    return _parse_skill_questions(data)[:_SKILL_GROUP_QUESTIONS]
+    data = await handler.generate_json(_SKILL_QUIZ_SYSTEM, user_prompt, max_tokens=2048)
+    return _parse_skill_questions(data)[:count]
 
 
 @router.post("/skill-quiz", response_model=SkillQuizOut)
@@ -725,18 +837,31 @@ async def skill_quiz(
             detail="Add skills on your profile first, then attempt the test.",
         )
 
+    top_skills = skills[:8]
     lines = []
-    for skill in skills[:8]:
+    for skill in top_skills:
         raw = skill.proficiency_level.value if hasattr(skill.proficiency_level, "value") else str(skill.proficiency_level)
         level = _LEVEL_PROMPT.get(raw, _LEVEL_PROMPT.get(str(raw).upper(), "beginner"))
         lines.append(f'- "{skill.skill_name}" ({level})')
     skills_block = "Student skills:\n" + "\n".join(lines)
 
-    skill_groups = [skills[:8][0::2], skills[:8][1::2]]
+    # Pull static aptitude (and up to 5 matching skill) questions from the DB question bank
+    # first to cut LLM round-trips and latency.
+    other_questions = await load_static_aptitude_questions(db, _OTHER_QUOTA)
+    need_other_ai = len(other_questions) < _OTHER_QUESTION_COUNT
+    static_skill_questions = await load_static_skill_questions(db, top_skills, max_count=5)
+    remaining_skill = _SKILL_QUESTION_COUNT - len(static_skill_questions)
 
-    # Firing many batches at once can overload the LLM endpoint and cause
-    # intermittent empty completions (it used to be 6). The test now needs 3 calls (1 aptitude
-    # + 2 skill); keep a cap on how many are in flight together in case that grows again.
+    skill_call_specs: list[tuple[list[StudentSkill], int]] = []
+    if remaining_skill > 0:
+        if remaining_skill <= _SKILL_GROUP_QUESTIONS:
+            skill_call_specs.append((top_skills, remaining_skill))
+        else:
+            first_count = _SKILL_GROUP_QUESTIONS
+            second_count = remaining_skill - first_count
+            skill_call_specs.append((top_skills[0::2], first_count))
+            skill_call_specs.append((top_skills[1::2], second_count))
+
     semaphore = asyncio.Semaphore(3)
 
     async def _bounded(coro):
@@ -744,27 +869,33 @@ async def skill_quiz(
             return await coro
 
     handler = GeminiHandler()
-    try:
-        other_questions, *skill_batches = await asyncio.gather(
-            _bounded(_generate_other_questions(handler, skills_block)),
-            *[
-                _bounded(_generate_skill_group_questions(handler, group, skills_block))
-                for group in skill_groups
-            ],
-        )
-    except GeminiError as exc:
-        logger.exception("Skill quiz Gemini failed: %s", exc)
-        raise HTTPException(
-            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
-            detail="Skill verification is unavailable right now. Please try again later.",
-        ) from exc
+    tasks = []
+    if need_other_ai:
+        tasks.append(_bounded(_generate_other_questions(handler, skills_block)))
+    for group, count in skill_call_specs:
+        tasks.append(_bounded(_generate_skill_group_questions(handler, group, skills_block, count=count)))
 
-    questions: list[SkillQuizQuestion] = list(other_questions)
+    ai_results: list[list[SkillQuizQuestion]] = []
+    if tasks:
+        try:
+            ai_results = list(await asyncio.gather(*tasks))
+        except GeminiError as exc:
+            logger.exception("Skill quiz Gemini failed: %s", exc)
+            raise HTTPException(
+                status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+                detail="Skill verification is unavailable right now. Please try again later.",
+            ) from exc
+
+    if need_other_ai:
+        other_questions = ai_results.pop(0)
+    skill_batches = ai_results
+
+    questions: list[SkillQuizQuestion] = list(other_questions) + list(static_skill_questions)
     for batch in skill_batches:
         questions.extend(batch)
     if (
         len(other_questions) < _OTHER_QUESTION_COUNT
-        or any(len(batch) < _SKILL_GROUP_QUESTIONS for batch in skill_batches)
+        or any(len(batch) < count for batch, (_, count) in zip(skill_batches, skill_call_specs))
         or len(questions) != _QUIZ_TOTAL
     ):
         raise HTTPException(
